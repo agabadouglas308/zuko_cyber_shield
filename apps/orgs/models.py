@@ -31,3 +31,96 @@ class Membership(models.Model):
 
     def __str__(self):
         return f"{self.user} @ {self.organization} ({self.role})"
+
+
+class AuditLogQuerySet(models.QuerySet):
+    def update(self, *args, **kwargs):
+        raise NotImplementedError("Audit log entries are immutable.")
+
+    def delete(self, *args, **kwargs):
+        raise NotImplementedError("Audit log entries are immutable.")
+
+
+class AuditLog(models.Model):
+    """Append-only record of consequential actions.
+
+    Every write to an Assessment, ControlResult, POA&M, or score snapshot
+    should produce one entry. This is what makes the tool defensible when
+    a customer or auditor asks "who changed this, when, and why?"
+
+    Rows are never updated or deleted. Enforced in the model layer via
+    AuditLogQuerySet and AuditLog.delete().
+    """
+
+    class Action(models.TextChoices):
+        CREATE = "create", "Create"
+        UPDATE = "update", "Update"
+        DELETE = "delete", "Delete"
+        FINALIZE = "finalize", "Finalize"
+        LOGIN = "login", "Login"
+        LOGOUT = "logout", "Logout"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="audit_entries",
+    )
+    organization = models.ForeignKey(
+        Organization, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="audit_entries",
+    )
+    action = models.CharField(max_length=16, choices=Action.choices)
+    object_type = models.CharField(max_length=64)
+    object_id = models.CharField(max_length=64)
+    object_repr = models.CharField(max_length=255, blank=True)
+    changes = models.JSONField(default=dict, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.TextField(blank=True)
+    recorded_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    objects = AuditLogQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-recorded_at"]
+        indexes = [
+            models.Index(fields=["object_type", "object_id"]),
+            models.Index(fields=["organization", "-recorded_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.recorded_at:%Y-%m-%d %H:%M} {self.user} {self.action} {self.object_type}#{self.object_id}"
+
+    def delete(self, *args, **kwargs):
+        raise NotImplementedError("Audit log entries are immutable.")
+
+    @classmethod
+    def record(cls, *, user, action, obj, changes=None, request=None, organization=None):
+        """Write one audit entry. Call this from any view that mutates state."""
+        ip = None
+        ua = ""
+        if request is not None:
+            ip = _client_ip(request)
+            ua = request.META.get("HTTP_USER_AGENT", "")[:1000]
+
+        if organization is None:
+            organization = getattr(obj, "organization", None)
+            if organization is None and hasattr(obj, "assessment"):
+                organization = obj.assessment.organization
+
+        return cls.objects.create(
+            user=user if (user and user.is_authenticated) else None,
+            organization=organization,
+            action=action,
+            object_type=obj.__class__.__name__,
+            object_id=str(obj.pk),
+            object_repr=str(obj)[:255],
+            changes=changes or {},
+            ip_address=ip,
+            user_agent=ua,
+        )
+
+
+def _client_ip(request):
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR")

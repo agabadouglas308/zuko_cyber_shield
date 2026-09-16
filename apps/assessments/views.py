@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from apps.catalog.models import Control, Family
-from apps.orgs.models import Membership, Organization
+from apps.orgs.models import AuditLog, Membership, Organization
 
 from .forms import ControlResultForm
 from .models import Assessment, ControlResult
@@ -68,6 +68,12 @@ class AssessmentCreateView(OrgScopedMixin, CreateView):
                 ControlResult(assessment=assessment, control=c)
                 for c in Control.objects.all()
             ])
+
+        AuditLog.record(
+            user=self.request.user, action=AuditLog.Action.CREATE, obj=assessment,
+            changes={"label": assessment.label, "carried_from": parent.pk if parent else None},
+            request=self.request,
+        )
         return saved
 
     def get_success_url(self):
@@ -106,10 +112,24 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
     template_name = "assessments/result_edit.html"
 
     def dispatch(self, request, *args, **kwargs):
-        obj = self.get_object()
-        orgs = Membership.objects.filter(user=request.user).values_list("organization_id", flat=True)
-        if obj.assessment.organization_id not in orgs:
+        """Load the object and snapshot its current state BEFORE the form
+        mutates it in-place. Without this, self.object is already updated
+        by the time form_valid runs, and we cannot compute a diff.
+        """
+        self.object = self.get_object()
+
+        orgs = Membership.objects.filter(
+            user=request.user
+        ).values_list("organization_id", flat=True)
+        if self.object.assessment.organization_id not in orgs:
             return HttpResponseForbidden()
+
+        # Snapshot for audit diff
+        self._audit_old = {
+            "status": self.object.status,
+            "narrative": self.object.narrative,
+        }
+
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -120,6 +140,22 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         form.instance.updated_by = self.request.user
         response = super().form_valid(form)
+
+        old = self._audit_old
+        changes = {}
+        if old["status"] != self.object.status:
+            changes["status"] = {"from": old["status"], "to": self.object.status}
+        if old["narrative"] != self.object.narrative:
+            changes["narrative"] = {
+                "from_length": len(old["narrative"] or ""),
+                "to_length": len(self.object.narrative or ""),
+            }
+
+        if changes:
+            AuditLog.record(
+                user=self.request.user, action=AuditLog.Action.UPDATE, obj=self.object,
+                changes=changes, request=self.request,
+            )
         messages.success(self.request, f"Saved {self.object.control.control_id}.")
         return response
 
@@ -136,6 +172,10 @@ def assessment_finalize(request, pk):
         return redirect("assessments:detail", pk=pk)
     try:
         snapshot = assessment.finalize(request.user)
+        AuditLog.record(
+            user=request.user, action=AuditLog.Action.FINALIZE, obj=assessment,
+            changes={"score": snapshot.score}, request=request,
+        )
         messages.success(request, f"Assessment finalized. Score recorded: {snapshot.score}")
     except ValueError as e:
         messages.error(request, str(e))
