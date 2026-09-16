@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ object.control.control_id }} — {{ assessment.label }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+
+  <div class="mb-4 text-sm">
+    <a href="{% url 'assessments:detail' pk=assessment.pk %}" class="text-slate-500 hover:text-slate-900">← {{ assessment.label }}</a>
+  </div>
+
+  <div class="rounded-lg border border-slate-200 bg-white p-6">
+    <div class="mb-4">
+      <div class="flex items-baseline gap-2">
+        <span class="font-mono text-sm text-slate-500">{{ object.control.control_id }}</span>
+        <h1 class="text-lg font-semibold">{{ object.control.title }}</h1>
+      </div>
+      <p class="mt-2 text-sm text-slate-600">{{ object.control.requirement }}</p>
+      <div class="mt-2 flex items-center gap-3 text-xs">
+        <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono">{{ object.control.sprs_weight }} pts</span>
+        {% if object.control.partial_rule %}
+        <span class="rounded bg-amber-100 px-1.5 py-0.5 text-amber-800">Partial credit — deduction {{ object.control.partial_deduction }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="mb-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+      {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="" class="space-y-5">
+      {% csrf_token %}
+
+      <div class="text-sm">
+        <label for="{{ form.status.id_for_label }}" class="font-medium text-slate-700">Status</label>
+        {{ form.status }}
+        {% for err in form.status.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="text-sm">
+        <label for="{{ form.narrative.id_for_label }}" class="font-medium text-slate-700">Implementation narrative</label>
+        {{ form.narrative }}
+        {% for err in form.narrative.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div id="poam-fields" class="space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-amber-900">Plan of Action &amp; Milestones</span>
+          <span class="text-xs text-amber-800">Required when status is Not Met</span>
+        </div>
+
+        <div class="text-sm">
+          <label for="{{ form.remediation.id_for_label }}" class="font-medium text-slate-700">Remediation plan</label>
+          {{ form.remediation }}
+          {% for err in form.remediation.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="text-sm">
+            <label for="{{ form.owner.id_for_label }}" class="font-medium text-slate-700">Owner</label>
+            {{ form.owner }}
+            {% for err in form.owner.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="text-sm">
+            <label for="{{ form.target_date.id_for_label }}" class="font-medium text-slate-700">Target completion</label>
+            {{ form.target_date }}
+            {% for err in form.target_date.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <a href="{% url 'assessments:detail' pk=assessment.pk %}" class="rounded border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50">Cancel</a>
+        <button type="submit" class="rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var statusSelect = document.getElementById('{{ form.status.id_for_label }}');
+    var poam = document.getElementById('poam-fields');
+    if (!statusSelect || !poam) return;
+    function toggle() {
+      poam.style.display = (statusSelect.value === 'not_met') ? 'block' : 'none';
+    }
+    statusSelect.addEventListener('change', toggle);
+    toggle();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,1327 @@
+{
+  "source": "NIST SP 800-171 Rev 2 + DoD NIST SP 800-171 Assessment Methodology v1.2.1",
+  "families": [
+    {
+      "code": "AC",
+      "number": "3.1",
+      "name": "Access Control",
+      "order": 1,
+      "controls": [
+        {
+          "control_id": "3.1.1",
+          "title": "Limit System Access to Authorized Users",
+          "requirement": "Limit information system access to authorized users, processes acting on behalf of authorized users, or devices (including other information systems)",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.2",
+          "title": "Limit System Access to Transaction Types",
+          "requirement": "Limit information system access to the types of transactions and functions that authorized users are permitted to execute",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.3",
+          "title": "Control the Flow of CUI",
+          "requirement": "Control the flow of CUI in accordance with approved authorizations",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.4",
+          "title": "Separate the Duties of Individuals",
+          "requirement": "Separate the duties of individuals to reduce the risk of malevolent activity without collusion",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.5",
+          "title": "Employ the Principle of Least Privilege",
+          "requirement": "Employ the principle of least privilege, including for specific security functions and privileged accounts",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.6",
+          "title": "Use Non-Privileged Accounts for Non-Security Functions",
+          "requirement": "Use non-privileged accounts or roles when accessing nonsecurity functions",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.7",
+          "title": "Prevent Non-Privileged Users from Executing Privileged Functions",
+          "requirement": "Prevent non-privileged users from executing privileged functions and capture the execution of such functions in audit logs",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.8",
+          "title": "Limit Unsuccessful Logon Attempts",
+          "requirement": "Limit unsuccessful logon attempts.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.9",
+          "title": "Provide Privacy and Security Notices",
+          "requirement": "Provide privacy and security notices consistent with applicable CUI rules",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.10",
+          "title": "Use Session Lock",
+          "requirement": "Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.11",
+          "title": "Terminate Sessions",
+          "requirement": "Terminate (automatically) a user session after a defined condition.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.12",
+          "title": "Control Remote Access",
+          "requirement": "Monitor and control remote access sessions.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.13",
+          "title": "Use Cryptographic Mechanisms to Protect CUI on Remote Access",
+          "requirement": "Employ cryptographic mechanisms to protect the confidentiality of remote access sessions.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.14",
+          "title": "Route Remote Access via Managed Access Control Points",
+          "requirement": "Route remote access via managed access control points",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.15",
+          "title": "Authorize Privileged Commands for Remote Execution",
+          "requirement": "Authorize remote execution of privileged commands and remote access to security-relevant information",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.16",
+          "title": "Authorize Wireless Access",
+          "requirement": "Authorize wireless access prior to allowing such connections.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.17",
+          "title": "Protect Wireless Access Using Authentication and Encryption",
+          "requirement": "Protect wireless access using authentication and encryption.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.18",
+          "title": "Control Connection of Mobile Devices",
+          "requirement": "Control connection of mobile devices.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.19",
+          "title": "Encrypt CUI on Mobile Devices",
+          "requirement": "Encrypt CUI on mobile devices and mobile computing platforms.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.20",
+          "title": "Verify and Control External Connections",
+          "requirement": "Verify and control/limit connections to and use of external information systems.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.21",
+          "title": "Limit Use of Portable Storage Devices",
+          "requirement": "Limit use of organizational portable storage devices on external information systems.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.1.22",
+          "title": "Control Public Information",
+          "requirement": "Control information posted or processed on publicly accessible information systems",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "AT",
+      "number": "3.2",
+      "name": "Awareness and Training",
+      "order": 2,
+      "controls": [
+        {
+          "control_id": "3.2.1",
+          "title": "Train Personnel on Security Risks",
+          "requirement": "Ensure that managers, systems administrators, and users of organizational information systems are made aware of the security risks associated with their activities and of the applicable policies, standards, and procedures related to the security of organizational information systems",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.2.2",
+          "title": "Ensure Personnel Know Security Responsibilities",
+          "requirement": "Ensure that organizational personnel are adequately trained to carry out their assigned information security-related duties and responsibilities",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.2.3",
+          "title": "Train Personnel on Insider Threat",
+          "requirement": "Provide security awareness training on recognizing and reporting potential indicators of insider threat",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "AU",
+      "number": "3.3",
+      "name": "Audit and Accountability",
+      "order": 3,
+      "controls": [
+        {
+          "control_id": "3.3.1",
+          "title": "Create and Retain System Audit Logs",
+          "requirement": "Create and retain system audit logs and records to the extent needed to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.2",
+          "title": "Ensure Unique Traceability of Actions",
+          "requirement": "Ensure that the actions of individual system users can be uniquely traced to those users, so they can be held accountable for their actions",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.3",
+          "title": "Review and Update Audited Events",
+          "requirement": "Review and update logged events.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.4",
+          "title": "Alert on Audit Logging Process Failure",
+          "requirement": "Alert in the event of an audit logging process failure.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.5",
+          "title": "Correlate Audit Records",
+          "requirement": "Correlate audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.6",
+          "title": "Provide Audit Record Reduction and Report Generation",
+          "requirement": "Provide audit record reduction and report generation to support on-demand analysis and reporting",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.7",
+          "title": "Synchronize System Clocks",
+          "requirement": "Provide a system capability that compares and synchronizes internal system clocks with an authoritative source to generate time stamps for audit records",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.8",
+          "title": "Protect Audit Information",
+          "requirement": "Protect audit information and audit tools from unauthorized access, modification, and deletion",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.3.9",
+          "title": "Limit Management of Audit Functionality",
+          "requirement": "Limit management of audit functionality to a subset of privileged users",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "CM",
+      "number": "3.4",
+      "name": "Configuration Management",
+      "order": 4,
+      "controls": [
+        {
+          "control_id": "3.4.1",
+          "title": "Establish Configuration Baselines",
+          "requirement": "Establish and maintain baseline configurations and inventories of organizational information systems (including hardware, software, firmware, and documentation) throughout the respective system development life cycles",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.2",
+          "title": "Establish Configuration Settings",
+          "requirement": "Establish and enforce security configuration settings for information technology products employed in organizational information systems",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.3",
+          "title": "Control Changes to Configurations",
+          "requirement": "Track, review, approve or disapprove, and log changes to organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.4",
+          "title": "Analyze Security Impact of Changes",
+          "requirement": "Analyze the security impact of changes prior to implementation",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.5",
+          "title": "Define Access Restrictions for Changes",
+          "requirement": "Define, document, approve, and enforce physical and logical access restrictions associated with changes to organizational information systems",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.6",
+          "title": "Restrict Nonessential Programs",
+          "requirement": "Employ the principle of least functionality by configuring organizational information systems to provide only essential capabilities",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.7",
+          "title": "Restrict User-Privileged Functions",
+          "requirement": "Restrict, disable, or prevent the use of nonessential programs, functions, ports, protocols, and services",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.8",
+          "title": "Apply Deny-by-Exception Policy",
+          "requirement": "Apply deny-by-exception (blacklisting) policy to prevent the use of unauthorized software or deny-all, permit-by-exception (whitelisting) policy to allow the execution of authorized software",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.4.9",
+          "title": "Control User-Installed Software",
+          "requirement": "Control and monitor user-installed software.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "IA",
+      "number": "3.5",
+      "name": "Identification and Authentication",
+      "order": 5,
+      "controls": [
+        {
+          "control_id": "3.5.1",
+          "title": "Identify System Users, Processes, and Devices",
+          "requirement": "Identify information system users, processes acting on behalf of users, or devices",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.2",
+          "title": "Authenticate Users, Processes, and Devices",
+          "requirement": "Authenticate (or verify) the identities of those users, processes, or devices, as a prerequisite to allowing access to organizational information systems",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.3",
+          "title": "Use Multifactor Authentication",
+          "requirement": "Use multifactor authentication for local and network access to privileged accounts and for network access to non-privileged accounts",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "mfa",
+          "partial_deduction": 3,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.4",
+          "title": "Use Replay-Resistant Authentication",
+          "requirement": "Employ replay-resistant authentication mechanisms for network access to privileged and non-privileged accounts",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.5",
+          "title": "Prevent Identifier Reuse",
+          "requirement": "Prevent reuse of identifiers for a defined period",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.6",
+          "title": "Disable Identifiers After Inactivity",
+          "requirement": "Disable identifiers after a defined period of inactivity",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.7",
+          "title": "Enforce Minimum Password Complexity",
+          "requirement": "Enforce a minimum password complexity and change of characters when new passwords are created",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.8",
+          "title": "Prohibit Password Reuse",
+          "requirement": "Prohibit password reuse for a specified number of generations.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.9",
+          "title": "Allow Temporary Password Use",
+          "requirement": "Allow temporary password use for system logons with an immediate change to a permanent password",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.10",
+          "title": "Store and Transmit Only Cryptographically-Protected Passwords",
+          "requirement": "Store and transmit only cryptographically-protected passwords.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.5.11",
+          "title": "Obscure Feedback of Authentication Information",
+          "requirement": "Obscure feedback of authentication information.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "IR",
+      "number": "3.6",
+      "name": "Incident Response",
+      "order": 6,
+      "controls": [
+        {
+          "control_id": "3.6.1",
+          "title": "Establish an Incident Response Capability",
+          "requirement": "Establish an operational incident-handling capability for organizational information systems that includes preparation, detection, analysis, containment, recovery, and user response activities.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.6.2",
+          "title": "Track and Document Incidents",
+          "requirement": "Track, document, and report incidents to designated officials and/or authorities both internal and external to the organization.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.6.3",
+          "title": "Test the Incident Response Capability",
+          "requirement": "Test the organizational incident response capability.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "MA",
+      "number": "3.7",
+      "name": "Maintenance",
+      "order": 7,
+      "controls": [
+        {
+          "control_id": "3.7.1",
+          "title": "Perform Maintenance on Systems",
+          "requirement": "Perform maintenance on organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.7.2",
+          "title": "Provide Controls on Maintenance Tools",
+          "requirement": "Provide controls on the tools, techniques, mechanisms, and personnel used to conduct system maintenance.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.7.3",
+          "title": "Sanitize Equipment Removed for Maintenance",
+          "requirement": "Ensure equipment removed for off-site maintenance is sanitized of any CUI.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.7.4",
+          "title": "Check Media for Malicious Code",
+          "requirement": "Check media containing diagnostic and test programs for malicious code before the media are used in organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.7.5",
+          "title": "Require MFA for Remote Maintenance",
+          "requirement": "Require multifactor authentication to establish nonlocal maintenance sessions via external network connections and terminate such connections when nonlocal maintenance is complete.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.7.6",
+          "title": "Supervise Maintenance Activities",
+          "requirement": "Supervise the maintenance activities of maintenance personnel without required access authorization.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "MP",
+      "number": "3.8",
+      "name": "Media Protection",
+      "order": 8,
+      "controls": [
+        {
+          "control_id": "3.8.1",
+          "title": "Protect CUI on Media During Transport",
+          "requirement": "Protect (i.e., physically control and securely store) system media containing CUI, both paper and digital.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.2",
+          "title": "Limit Access to CUI on Media",
+          "requirement": "Limit access to CUI on system media to authorized users.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.3",
+          "title": "Sanitize Media Before Disposal",
+          "requirement": "Sanitize or destroy system media containing CUI before disposal or release for reuse.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.4",
+          "title": "Mark Media with CUI Handling Instructions",
+          "requirement": "Mark media with necessary CUI markings and distribution limitations.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.5",
+          "title": "Control Media Access During Transport",
+          "requirement": "Control access to media containing CUI and maintain accountability for media during transport outside of controlled areas.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.6",
+          "title": "Implement Cryptographic Mechanisms for Media Transport",
+          "requirement": "Implement cryptographic mechanisms to protect the confidentiality of CUI stored on digital media during transport unless otherwise protected by alternative physical safeguards.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.7",
+          "title": "Control Use of Removable Media",
+          "requirement": "Control the use of removable media on system components.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.8",
+          "title": "Prohibit Use of Portable Storage Devices Without Identifiable Owner",
+          "requirement": "Prohibit the use of portable storage devices when such devices have no identifiable owner.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.8.9",
+          "title": "Protect Backups of CUI",
+          "requirement": "Protect the confidentiality of backup CUI at storage locations.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "PS",
+      "number": "3.9",
+      "name": "Personnel Security",
+      "order": 9,
+      "controls": [
+        {
+          "control_id": "3.9.1",
+          "title": "Screen Personnel Before Authorizing Access",
+          "requirement": "Screen individuals prior to authorizing access to organizational information systems containing CUI.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.9.2",
+          "title": "Ensure Personnel Security Requirements Are Met",
+          "requirement": "Ensure that organizational information systems containing CUI are protected during and after personnel actions such as terminations and transfers.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "PE",
+      "number": "3.10",
+      "name": "Physical Protection",
+      "order": 10,
+      "controls": [
+        {
+          "control_id": "3.10.1",
+          "title": "Limit Physical Access to Systems",
+          "requirement": "Limit physical access to organizational information systems, equipment, and the respective operating environments to authorized individuals.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.10.2",
+          "title": "Protect and Monitor the Physical Facility",
+          "requirement": "Protect and monitor the physical facility and support infrastructure for organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.10.3",
+          "title": "Escort Visitors and Monitor Visitor Activity",
+          "requirement": "Escort visitors and monitor visitor activity.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.10.4",
+          "title": "Maintain Physical Access Audit Logs",
+          "requirement": "Maintain audit logs of physical access.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.10.5",
+          "title": "Control Physical Access Devices",
+          "requirement": "Control and manage physical access devices.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.10.6",
+          "title": "Safeguard Assets During Emergencies",
+          "requirement": "Enforce safeguarding measures for CUI at alternate work sites.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "RA",
+      "number": "3.11",
+      "name": "Risk Assessment",
+      "order": 11,
+      "controls": [
+        {
+          "control_id": "3.11.1",
+          "title": "Assess Security Risk",
+          "requirement": "Periodically assess the risk to organizational operations (including mission, functions, image, or reputation), organizational assets, and individuals, resulting from the operation of organizational information systems and the associated processing, storage, or transmission of CUI.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.11.2",
+          "title": "Scan for Vulnerabilities",
+          "requirement": "Scan for vulnerabilities in organizational information systems and applications periodically and when new vulnerabilities affecting those systems and applications are identified.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.11.3",
+          "title": "Remediate Vulnerabilities",
+          "requirement": "Remediate vulnerabilities in accordance with risk assessments.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "number": "3.12",
+      "name": "Security Assessment",
+      "order": 12,
+      "controls": [
+        {
+          "control_id": "3.12.1",
+          "title": "Assess Security Controls",
+          "requirement": "Periodically assess the security controls in organizational information systems to determine if the controls are effective in their application.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.12.2",
+          "title": "Develop and Implement Remediation Plans",
+          "requirement": "Develop and implement plans of action designed to correct deficiencies and reduce or eliminate vulnerabilities in organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.12.3",
+          "title": "Continuously Monitor Security Controls",
+          "requirement": "Monitor security controls on an ongoing basis to ensure the continued effectiveness of the controls.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.12.4",
+          "title": "Develop and Maintain a System Security Plan",
+          "requirement": "Develop, document, and periodically update system security plans that describe system boundaries, system environments of operation, how security requirements are implemented, and the relationships with or connections to other systems.",
+          "discussion": "",
+          "sprs_weight": 0,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "SC",
+      "number": "3.13",
+      "name": "System and Communications Protection",
+      "order": 13,
+      "controls": [
+        {
+          "control_id": "3.13.1",
+          "title": "Monitor and Control Communications at External Boundaries",
+          "requirement": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.2",
+          "title": "Employ Architectural Designs and Engineering Principles",
+          "requirement": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.3",
+          "title": "Separate User Functionality from System Management",
+          "requirement": "Separate user functionality from information system management functionality.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.4",
+          "title": "Prevent Unauthorized Information Transfer",
+          "requirement": "Prevent unauthorized and unintended information transfer via shared system resources.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.5",
+          "title": "Implement Subnetworks for Public-Facing Components",
+          "requirement": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.6",
+          "title": "Deny Network Communications by Default",
+          "requirement": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception).",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.7",
+          "title": "Prevent Split Tunneling",
+          "requirement": "Prevent remote devices from simultaneously establishing non-remote connections with organizational systems and communicating via some other connection to resources in external networks (i.e., split tunneling).",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.8",
+          "title": "Implement Cryptographic Mechanisms for CUI in Transit",
+          "requirement": "Implement cryptographic mechanisms to prevent unauthorized disclosure of CUI during transmission unless otherwise protected by alternative physical safeguards.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.9",
+          "title": "Terminate Network Connections After Session End",
+          "requirement": "Terminate network connections associated with communications sessions at the end of the sessions or after a defined period of inactivity.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.10",
+          "title": "Establish and Manage Cryptographic Keys",
+          "requirement": "Establish and manage cryptographic keys for cryptography employed in organizational systems.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.11",
+          "title": "Employ FIPS-Validated Cryptography",
+          "requirement": "Employ FIPS-validated cryptography when used to protect the confidentiality of CUI.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "fips",
+          "partial_deduction": 3,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.12",
+          "title": "Prohibit Remote Activation of Collaborative Computing Devices",
+          "requirement": "Prohibit remote activation of collaborative computing devices and provide indication of devices in use to users present at the device.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.13",
+          "title": "Control Mobile Code",
+          "requirement": "Control and monitor the use of mobile code.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.14",
+          "title": "Control Voice Over IP",
+          "requirement": "Control and monitor the use of Voice over Internet Protocol (VoIP) technologies.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.15",
+          "title": "Protect the Authenticity of Communications Sessions",
+          "requirement": "Protect the authenticity of communications sessions.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.13.16",
+          "title": "Protect the Confidentiality of CUI at Rest",
+          "requirement": "Protect the confidentiality of CUI at rest.",
+          "discussion": "",
+          "sprs_weight": 1,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    },
+    {
+      "code": "SI",
+      "number": "3.14",
+      "name": "System and Information Integrity",
+      "order": 14,
+      "controls": [
+        {
+          "control_id": "3.14.1",
+          "title": "Identify, Report, and Correct System Flaws",
+          "requirement": "Identify, report, and correct information and information system flaws in a timely manner.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.2",
+          "title": "Provide Protection from Malicious Code",
+          "requirement": "Provide protection from malicious code at appropriate locations within organizational information systems.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.3",
+          "title": "Update Malicious Code Protection Mechanisms",
+          "requirement": "Monitor information system security alerts and advisories and take action in response.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.4",
+          "title": "Update System Security Updates",
+          "requirement": "Update malicious code protection mechanisms when new releases are available.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.5",
+          "title": "Perform Periodic Scans",
+          "requirement": "Perform periodic scans of organizational information systems and real-time scans of files from external sources as files are downloaded, opened, or executed.",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": true,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.6",
+          "title": "Monitor System Security Alerts",
+          "requirement": "Monitor organizational information systems, including inbound and outbound communications traffic, to detect attacks and indicators of potential attacks.",
+          "discussion": "",
+          "sprs_weight": 5,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        },
+        {
+          "control_id": "3.14.7",
+          "title": "Identify Unauthorized Use",
+          "requirement": "Identify unauthorized use of organizational information systems",
+          "discussion": "",
+          "sprs_weight": 3,
+          "partial_rule": "",
+          "partial_deduction": null,
+          "cmmc_level_1": false,
+          "objectives": []
+        }
+      ]
+    }
+  ]
+}

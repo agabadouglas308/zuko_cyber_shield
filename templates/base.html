@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Zuko Cyber-Shield{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-full bg-slate-50 text-slate-900 antialiased">
+  {% if user.is_authenticated %}
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+      <a href="{% url 'assessments:list' %}" class="flex items-center gap-2 font-semibold text-slate-800">
+        <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+        Zuko Cyber-Shield
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <span class="text-slate-500">{{ user.email|default:user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="text-slate-500 hover:text-slate-800">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+
+  {% if messages %}
+  <div class="mx-auto max-w-7xl px-6 pt-4">
+    {% for m in messages %}
+      <div class="mb-2 rounded border px-3 py-2 text-sm {% if m.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-800{% endif %}">
+        {{ m }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="mx-auto max-w-7xl px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
