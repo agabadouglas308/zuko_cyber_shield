@@ -124,3 +124,78 @@ def _client_ip(request):
     if forwarded:
         return forwarded.split(",")[0].strip()
     return request.META.get("REMOTE_ADDR")
+
+
+import secrets
+from datetime import timedelta
+
+from django.utils import timezone
+
+
+def _generate_token():
+    return secrets.token_urlsafe(32)
+
+
+class Invitation(models.Model):
+    """Pending invite to join an organization with a specific role.
+
+    Lifecycle:
+        created  →  pending  (token valid, expires_at in the future)
+                 →  accepted (accepted_at set, Membership created)
+                 →  expired  (past expires_at)
+    """
+
+    EXPIRY_DAYS = 7
+
+    organization = models.ForeignKey(
+        Organization, on_delete=models.CASCADE, related_name="invitations"
+    )
+    email = models.EmailField()
+    role = models.CharField(max_length=16, choices=Membership.Role.choices)
+    token = models.CharField(max_length=64, unique=True, default=_generate_token)
+    invited_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    accepted_at = models.DateTimeField(null=True, blank=True)
+    accepted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="+",
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"Invite {self.email} → {self.organization.slug} ({self.role})"
+
+    def save(self, *args, **kwargs):
+        if not self.expires_at:
+            self.expires_at = timezone.now() + timedelta(days=self.EXPIRY_DAYS)
+        super().save(*args, **kwargs)
+
+    @property
+    def is_expired(self):
+        return timezone.now() > self.expires_at
+
+    @property
+    def is_accepted(self):
+        return self.accepted_at is not None
+
+    @property
+    def is_pending(self):
+        return not self.is_accepted and not self.is_expired
+
+    def accept(self, user):
+        """Create a Membership for the user and mark this invitation accepted."""
+        if not self.is_pending:
+            raise ValueError("Invitation is not pending.")
+        membership, _ = Membership.objects.get_or_create(
+            user=user, organization=self.organization,
+            defaults={"role": self.role},
+        )
+        self.accepted_at = timezone.now()
+        self.accepted_by = user
+        self.save(update_fields=["accepted_at", "accepted_by"])
+        return membership

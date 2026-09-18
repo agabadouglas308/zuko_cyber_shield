@@ -204,9 +204,11 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
 
 @login_required
 def assessment_finalize(request, pk):
-    assessment = get_object_or_404(Assessment, pk=pk)
-    if not can_view(request.user, assessment.organization):
-        return HttpResponseForbidden()
+    # Non-members get 404 (don't reveal that the assessment exists).
+    # Members who aren't Admins get 403 (they can see it but not finalize).
+    assessment = get_object_or_404(
+        Assessment, pk=pk, organization__memberships__user=request.user,
+    )
     if not can_admin(request.user, assessment.organization):
         return HttpResponseForbidden("Only Admins can finalize an assessment.")
     if request.method != "POST":

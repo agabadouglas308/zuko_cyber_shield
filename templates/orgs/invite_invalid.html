@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Invitation unavailable{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-lg">
+  <div class="rounded-lg border border-slate-200 bg-white p-6">
+    <h1 class="text-lg font-semibold">Invitation unavailable</h1>
+    <p class="mt-2 text-sm text-slate-600">{{ reason }}</p>
+    <p class="mt-2 text-sm text-slate-500">
+      If you believe this is a mistake, ask an Admin of
+      <strong>{{ invitation.organization.name }}</strong> to send a new invite.
+    </p>
+    <div class="mt-4 flex justify-end">
+      <a href="{% url 'assessments:list' %}" class="rounded border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50">
+        Go to dashboard
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

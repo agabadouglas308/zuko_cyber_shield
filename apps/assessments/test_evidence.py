@@ -19,7 +19,9 @@ class EvidenceTestCase(TestCase):
         call_command("seed_catalog", "--strict", verbosity=0)
         cls.user = User.objects.create_user("u1@example.com", password="pw")
         cls.org = Organization.objects.create(name="Org A", slug="org-a")
-        Membership.objects.create(user=cls.user, organization=cls.org)
+        Membership.objects.create(
+            user=cls.user, organization=cls.org, role=Membership.Role.ASSESSOR,
+        )
         cls.assessment = Assessment.objects.create(
             organization=cls.org, label="Baseline", created_by=cls.user,
         )
