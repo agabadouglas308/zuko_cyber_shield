@@ -26,3 +26,8 @@ urlpatterns += [
     path("evidence/<int:pk>/delete/", views.evidence_delete, name="evidence_delete"),
     path("evidence/<int:pk>/file/", views.evidence_serve, name="evidence_serve"),
 ]
+
+# AI drafting
+urlpatterns += [
+    path("results/<int:pk>/draft/", views.draft_narrative_view, name="draft_narrative"),
+]

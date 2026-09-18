@@ -9,7 +9,7 @@ from django.views.generic import ListView
 from apps.assessments.models import Assessment
 from .forms import InvitationForm
 from .models import AuditLog, Invitation, Membership, Organization
-from .permissions import can_admin
+from .permissions import can_admin, can_edit, can_view
 
 
 class OrgAdminRequiredMixin(LoginRequiredMixin):
@@ -158,4 +158,78 @@ def invite_accept(request, token):
         "organization": org,
         "already_member": already_member,
         "email_matches": (request.user.email or "").lower() == invitation.email.lower(),
+    })
+
+
+# ---------------------------------------------------------------------------
+# Dashboard
+# ---------------------------------------------------------------------------
+
+import json
+
+from apps.assessments.models import Assessment, ScoreSnapshot
+from django.db.models import Count
+
+
+class DashboardView(LoginRequiredMixin):
+    """Score-over-time chart for one organization.
+
+    Uses Django's function-view style instead of a class to keep the
+    aggregation logic readable.
+    """
+
+
+@login_required
+def dashboard(request, slug):
+    org = get_object_or_404(Organization, slug=slug)
+    if not can_view(request.user, org):
+        return HttpResponseForbidden("You don't have access to this organization.")
+
+    # All snapshots across all assessments for this org, oldest first
+    snapshots = ScoreSnapshot.objects.filter(
+        assessment__organization=org
+    ).select_related("assessment").order_by("recorded_at")
+
+    series = [
+        {
+            "date": s.recorded_at.strftime("%Y-%m-%d %H:%M"),
+            "score": s.score,
+            "label": s.assessment.label,
+            "assessment_id": s.assessment_id,
+            "reason": s.get_reason_display(),
+        }
+        for s in snapshots
+    ]
+
+    # Current in-progress assessments (live score, not yet snapshotted)
+    live = []
+    for a in Assessment.objects.filter(organization=org).exclude(status="finalized"):
+        live.append({
+            "label": a.label,
+            "assessment_id": a.pk,
+            "score": a.score(),
+            "status": a.get_status_display(),
+        })
+
+    stats = {
+        "total_assessments": Assessment.objects.filter(organization=org).count(),
+        "finalized": Assessment.objects.filter(organization=org, status="finalized").count(),
+        "snapshot_count": len(series),
+    }
+    if series:
+        stats["latest_score"] = series[-1]["score"]
+        stats["first_score"] = series[0]["score"]
+        stats["delta"] = series[-1]["score"] - series[0]["score"]
+    else:
+        stats["latest_score"] = None
+        stats["first_score"] = None
+        stats["delta"] = 0
+
+    return render(request, "orgs/dashboard.html", {
+        "organization": org,
+        "series": series,
+        "series_json": json.dumps(series),
+        "live": live,
+        "stats": stats,
+        "user_can_edit": can_edit(request.user, org),
     })

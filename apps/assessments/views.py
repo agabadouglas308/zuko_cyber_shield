@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.http import FileResponse, Http404, HttpResponseForbidden
+from django.http import FileResponse, Http404, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
@@ -292,3 +292,48 @@ def evidence_serve(request, pk):
     response = FileResponse(fh, content_type=content_type or "application/octet-stream")
     response["Content-Disposition"] = f'inline; filename="{evidence.file.name.split("/")[-1]}"'
     return response
+
+
+# ---------------------------------------------------------------------------
+# AI drafting
+# ---------------------------------------------------------------------------
+
+import json
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+@login_required
+@require_POST
+def draft_narrative_view(request, pk):
+    """Return a JSON draft narrative for a control. Never writes to the DB."""
+    from .ai import DraftError, draft_narrative
+
+    result = get_object_or_404(ControlResult, pk=pk)
+    if not can_edit(request.user, result.assessment.organization):
+        return JsonResponse({"error": "You do not have permission to draft for this control."}, status=403)
+
+    try:
+        payload = json.loads(request.body or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid request body."}, status=400)
+
+    description = payload.get("description", "")
+
+    try:
+        draft = draft_narrative(result.control, description)
+    except DraftError as e:
+        return JsonResponse({"error": str(e)}, status=400)
+
+    # Log the fact that AI drafting was used, but not the content of the draft.
+    # The narrative only enters the audit log when the user saves it.
+    AuditLog.record(
+        user=request.user,
+        action=AuditLog.Action.UPDATE,
+        obj=result,
+        changes={"ai_draft": "requested", "description_length": len(description)},
+        request=request,
+    )
+
+    return JsonResponse({"draft": draft})

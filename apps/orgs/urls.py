@@ -5,6 +5,7 @@ from . import views
 app_name = "orgs"
 
 urlpatterns = [
+    path("<slug:slug>/dashboard/", views.dashboard, name="dashboard"),
     path("<slug:slug>/members/", views.MembersView.as_view(), name="members"),
     path("<slug:slug>/invite/", views.invite_create, name="invite_create"),
     path("<slug:slug>/invite/<str:token>/created/", views.invite_created, name="invite_created"),
