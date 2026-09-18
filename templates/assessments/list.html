@@ -3,9 +3,11 @@
 {% block content %}
 <div class="mb-6 flex items-center justify-between">
   <h1 class="text-xl font-semibold">Assessments</h1>
+  {% if can_create %}
   <a href="{% url 'assessments:create' %}" class="rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700">
     New assessment
   </a>
+  {% endif %}
 </div>
 
 {% if assessments %}

@@ -1,18 +1,27 @@
+from datetime import timedelta
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.http import HttpResponseForbidden
+from django.http import FileResponse, Http404, HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from apps.catalog.models import Control, Family
 from apps.orgs.models import AuditLog, Membership, Organization
+from apps.orgs.permissions import can_admin, can_edit, can_view, get_role
 
-from .forms import ControlResultForm
-from .models import Assessment, ControlResult
+from .forms import ControlResultForm, EvidenceForm
+from .models import Assessment, ControlResult, Evidence
 from .scoring import prioritized_gaps
 
+
+# ---------------------------------------------------------------------------
+# Mixins
+# ---------------------------------------------------------------------------
 
 class OrgScopedMixin(LoginRequiredMixin):
     def get_user_orgs(self):
@@ -24,13 +33,31 @@ class OrgScopedMixin(LoginRequiredMixin):
         return Assessment.objects.filter(organization__in=self.get_user_orgs())
 
 
+class AssessmentPermissionMixin(OrgScopedMixin):
+    """Attaches role-based permission flags to the context."""
+
+    def get_permissions(self, assessment):
+        return {
+            "user_role": get_role(self.request.user, assessment.organization),
+            "user_can_edit": can_edit(self.request.user, assessment.organization),
+            "user_can_admin": can_admin(self.request.user, assessment.organization),
+        }
+
+
+# ---------------------------------------------------------------------------
+# Views
+# ---------------------------------------------------------------------------
+
 class AssessmentListView(OrgScopedMixin, ListView):
     template_name = "assessments/list.html"
     context_object_name = "assessments"
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        ctx["orgs"] = self.get_user_orgs()
+        orgs = list(self.get_user_orgs())
+        ctx["orgs"] = orgs
+        # True if the user can create an assessment in at least one org
+        ctx["can_create"] = any(can_edit(self.request.user, o) for o in orgs)
         return ctx
 
 
@@ -41,14 +68,33 @@ class AssessmentCreateView(OrgScopedMixin, CreateView):
 
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
-        form.fields["organization"].queryset = self.get_user_orgs()
+        # Only orgs the user can edit in
+        editable_orgs = [
+            o for o in self.get_user_orgs()
+            if can_edit(self.request.user, o)
+        ]
+        form.fields["organization"].queryset = Organization.objects.filter(
+            pk__in=[o.pk for o in editable_orgs]
+        )
         form.fields["carried_forward_from"].queryset = self.get_queryset()
         form.fields["carried_forward_from"].required = False
         return form
 
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return super().dispatch(request, *args, **kwargs)
+        # Must be Assessor+ in at least one org
+        if not any(can_edit(request.user, o) for o in self.get_user_orgs()):
+            return HttpResponseForbidden("You do not have permission to create assessments.")
+        return super().dispatch(request, *args, **kwargs)
+
     def form_valid(self, form):
         assessment = form.instance
         assessment.created_by = self.request.user
+        # Safety: the user must have edit permission on the chosen org
+        if not can_edit(self.request.user, assessment.organization):
+            return HttpResponseForbidden("You cannot create assessments for this organization.")
+
         parent = form.cleaned_data.get("carried_forward_from")
         saved = super().form_valid(form)
 
@@ -80,7 +126,7 @@ class AssessmentCreateView(OrgScopedMixin, CreateView):
         return reverse("assessments:detail", kwargs={"pk": self.object.pk})
 
 
-class AssessmentDetailView(OrgScopedMixin, DetailView):
+class AssessmentDetailView(AssessmentPermissionMixin, DetailView):
     template_name = "assessments/detail.html"
     context_object_name = "assessment"
 
@@ -89,6 +135,7 @@ class AssessmentDetailView(OrgScopedMixin, DetailView):
         a = self.object
         results = list(a.results.select_related("control", "control__family"))
         ctx["score"] = a.score()
+        ctx.update(self.get_permissions(a))
 
         counts = {status: 0 for status, _ in ControlResult.Status.choices}
         for r in results:
@@ -112,24 +159,15 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
     template_name = "assessments/result_edit.html"
 
     def dispatch(self, request, *args, **kwargs):
-        """Load the object and snapshot its current state BEFORE the form
-        mutates it in-place. Without this, self.object is already updated
-        by the time form_valid runs, and we cannot compute a diff.
-        """
         self.object = self.get_object()
+        # must be a member AND have edit rights
+        if not can_edit(request.user, self.object.assessment.organization):
+            return HttpResponseForbidden("You do not have permission to edit this control.")
 
-        orgs = Membership.objects.filter(
-            user=request.user
-        ).values_list("organization_id", flat=True)
-        if self.object.assessment.organization_id not in orgs:
-            return HttpResponseForbidden()
-
-        # Snapshot for audit diff
         self._audit_old = {
             "status": self.object.status,
             "narrative": self.object.narrative,
         }
-
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -166,9 +204,11 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
 
 @login_required
 def assessment_finalize(request, pk):
-    assessment = get_object_or_404(
-        Assessment, pk=pk, organization__memberships__user=request.user,
-    )
+    assessment = get_object_or_404(Assessment, pk=pk)
+    if not can_view(request.user, assessment.organization):
+        return HttpResponseForbidden()
+    if not can_admin(request.user, assessment.organization):
+        return HttpResponseForbidden("Only Admins can finalize an assessment.")
     if request.method != "POST":
         return redirect("assessments:detail", pk=pk)
     try:
@@ -187,24 +227,12 @@ def assessment_finalize(request, pk):
 # Evidence
 # ---------------------------------------------------------------------------
 
-from django.http import FileResponse, Http404
-from django.views.decorators.http import require_POST
-
-from .forms import EvidenceForm
-from .models import Evidence
-
-
-def _user_can_see_org(user, organization):
-    return Membership.objects.filter(user=user, organization=organization).exists()
-
-
 @login_required
 @require_POST
 def evidence_upload(request, pk):
-    """Attach a file to a ControlResult. Only org members may upload."""
     result = get_object_or_404(ControlResult, pk=pk)
-    if not _user_can_see_org(request.user, result.assessment.organization):
-        return HttpResponseForbidden()
+    if not can_edit(request.user, result.assessment.organization):
+        return HttpResponseForbidden("You do not have permission to add evidence.")
 
     form = EvidenceForm(request.POST, request.FILES)
     if form.is_valid():
@@ -232,8 +260,8 @@ def evidence_upload(request, pk):
 def evidence_delete(request, pk):
     evidence = get_object_or_404(Evidence, pk=pk)
     result = evidence.result
-    if not _user_can_see_org(request.user, result.assessment.organization):
-        return HttpResponseForbidden()
+    if not can_edit(request.user, result.assessment.organization):
+        return HttpResponseForbidden("You do not have permission to delete evidence.")
 
     AuditLog.record(
         user=request.user, action=AuditLog.Action.DELETE, obj=evidence,
@@ -248,13 +276,8 @@ def evidence_delete(request, pk):
 
 @login_required
 def evidence_serve(request, pk):
-    """Serve evidence through Django after an auth check.
-
-    Never expose the raw MEDIA_URL path — anyone with the URL could fetch
-    someone else's evidence without this view in front of it.
-    """
     evidence = get_object_or_404(Evidence, pk=pk)
-    if not _user_can_see_org(request.user, evidence.result.assessment.organization):
+    if not can_view(request.user, evidence.result.assessment.organization):
         raise Http404()
 
     try:
