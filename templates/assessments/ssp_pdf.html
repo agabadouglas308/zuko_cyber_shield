@@ -84,6 +84,17 @@
   {% else %}
     <p class="narrative" style="color:#999;">No narrative recorded.</p>
   {% endif %}
+  {% if r.evidence.all %}
+    <div style="margin-top: 4pt; font-size: 9pt;">
+      <strong>Evidence:</strong>
+      <ul style="margin: 2pt 0 0 14pt; padding: 0;">
+        {% for e in r.evidence.all %}
+        <li>{{ e.file.name|cut:"evidence/" }}{% if e.caption %} — {{ e.caption }}{% endif %}
+          <span style="color:#999;">(uploaded {{ e.uploaded_at|date:"Y-m-d" }})</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
 </div>
 {% endfor %}
 {% endfor %}

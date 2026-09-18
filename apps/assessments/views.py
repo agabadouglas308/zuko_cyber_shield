@@ -135,6 +135,7 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx["assessment"] = self.object.assessment
+        ctx["evidence_form"] = EvidenceForm()
         return ctx
 
     def form_valid(self, form):
@@ -180,3 +181,89 @@ def assessment_finalize(request, pk):
     except ValueError as e:
         messages.error(request, str(e))
     return redirect("assessments:detail", pk=pk)
+
+
+# ---------------------------------------------------------------------------
+# Evidence
+# ---------------------------------------------------------------------------
+
+from django.http import FileResponse, Http404
+from django.views.decorators.http import require_POST
+
+from .forms import EvidenceForm
+from .models import Evidence
+
+
+def _user_can_see_org(user, organization):
+    return Membership.objects.filter(user=user, organization=organization).exists()
+
+
+@login_required
+@require_POST
+def evidence_upload(request, pk):
+    """Attach a file to a ControlResult. Only org members may upload."""
+    result = get_object_or_404(ControlResult, pk=pk)
+    if not _user_can_see_org(request.user, result.assessment.organization):
+        return HttpResponseForbidden()
+
+    form = EvidenceForm(request.POST, request.FILES)
+    if form.is_valid():
+        evidence = form.save(commit=False)
+        evidence.result = result
+        evidence.uploaded_by = request.user
+        evidence.save()
+
+        AuditLog.record(
+            user=request.user, action=AuditLog.Action.CREATE, obj=evidence,
+            changes={"file": evidence.file.name, "caption": evidence.caption},
+            request=request, organization=result.assessment.organization,
+        )
+        messages.success(request, f"Attached '{evidence.file.name}'.")
+    else:
+        for field, errs in form.errors.items():
+            for e in errs:
+                messages.error(request, f"{field}: {e}")
+
+    return redirect("assessments:result_edit", pk=result.pk)
+
+
+@login_required
+@require_POST
+def evidence_delete(request, pk):
+    evidence = get_object_or_404(Evidence, pk=pk)
+    result = evidence.result
+    if not _user_can_see_org(request.user, result.assessment.organization):
+        return HttpResponseForbidden()
+
+    AuditLog.record(
+        user=request.user, action=AuditLog.Action.DELETE, obj=evidence,
+        changes={"file": evidence.file.name, "caption": evidence.caption},
+        request=request, organization=result.assessment.organization,
+    )
+    evidence.file.delete(save=False)
+    evidence.delete()
+    messages.success(request, "Evidence removed.")
+    return redirect("assessments:result_edit", pk=result.pk)
+
+
+@login_required
+def evidence_serve(request, pk):
+    """Serve evidence through Django after an auth check.
+
+    Never expose the raw MEDIA_URL path — anyone with the URL could fetch
+    someone else's evidence without this view in front of it.
+    """
+    evidence = get_object_or_404(Evidence, pk=pk)
+    if not _user_can_see_org(request.user, evidence.result.assessment.organization):
+        raise Http404()
+
+    try:
+        fh = evidence.file.open("rb")
+    except FileNotFoundError:
+        raise Http404("File no longer available.")
+
+    import mimetypes
+    content_type, _ = mimetypes.guess_type(evidence.file.name)
+    response = FileResponse(fh, content_type=content_type or "application/octet-stream")
+    response["Content-Disposition"] = f'inline; filename="{evidence.file.name.split("/")[-1]}"'
+    return response

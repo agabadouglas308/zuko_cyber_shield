@@ -3,7 +3,7 @@ from datetime import timedelta
 from django import forms
 from django.utils import timezone
 
-from .models import ControlResult, POAMEntry
+from .models import ControlResult, Evidence, POAMEntry
 
 
 class ControlResultForm(forms.ModelForm):
@@ -111,3 +111,40 @@ class ControlResultForm(forms.ModelForm):
             POAMEntry.objects.filter(result=result).delete()
 
         return result
+
+
+ALLOWED_EVIDENCE_EXTENSIONS = {
+    ".pdf", ".png", ".jpg", ".jpeg", ".gif",
+    ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv",
+}
+MAX_EVIDENCE_SIZE = 10 * 1024 * 1024  # 10 MB
+
+
+class EvidenceForm(forms.ModelForm):
+    class Meta:
+        model = Evidence
+        fields = ["file", "caption"]
+        widgets = {
+            "file": forms.ClearableFileInput(attrs={
+                "class": "mt-1 block w-full text-sm text-slate-700 file:mr-3 file:rounded file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-slate-700",
+            }),
+            "caption": forms.TextInput(attrs={
+                "class": "mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm",
+                "placeholder": "e.g. Access Control Policy v2.1 (2026-03-15)",
+            }),
+        }
+
+    def clean_file(self):
+        f = self.cleaned_data["file"]
+        if f.size > MAX_EVIDENCE_SIZE:
+            raise forms.ValidationError(
+                f"File too large ({f.size // (1024*1024)} MB). Maximum is 10 MB."
+            )
+        import os
+        ext = os.path.splitext(f.name)[1].lower()
+        if ext not in ALLOWED_EVIDENCE_EXTENSIONS:
+            raise forms.ValidationError(
+                f"File type '{ext}' not allowed. Allowed: "
+                f"{', '.join(sorted(ALLOWED_EVIDENCE_EXTENSIONS))}"
+            )
+        return f

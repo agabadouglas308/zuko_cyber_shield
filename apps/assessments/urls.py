@@ -19,3 +19,10 @@ urlpatterns += [
     path("assessments/<int:pk>/ssp.pdf", pdf_views.ssp_pdf, name="ssp_pdf"),
     path("assessments/<int:pk>/poam.pdf", pdf_views.poam_pdf, name="poam_pdf"),
 ]
+
+# Evidence
+urlpatterns += [
+    path("results/<int:pk>/evidence/upload/", views.evidence_upload, name="evidence_upload"),
+    path("evidence/<int:pk>/delete/", views.evidence_delete, name="evidence_delete"),
+    path("evidence/<int:pk>/file/", views.evidence_serve, name="evidence_serve"),
+]
