@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "apps.orgs",
     "apps.catalog",
     "apps.assessments",
+    "apps.soc",
 ]
 
 MIDDLEWARE = [
@@ -205,3 +206,16 @@ if SENTRY_DSN:
         include_local_variables=DEBUG,
     )
 
+# ---------------------------------------------------------------------------
+# SOC platform feature flag
+# ---------------------------------------------------------------------------
+SOC_ENABLED = env.bool("SOC_ENABLED", default=False)
+
+
+# ---------------------------------------------------------------------------
+# Wazuh manager — detection platform
+# ---------------------------------------------------------------------------
+WAZUH_URL = env("WAZUH_URL", default="https://127.0.0.1:55000")
+WAZUH_USER = env("WAZUH_USER", default="wazuh")
+WAZUH_PASSWORD = env("WAZUH_PASSWORD", default="")
+WAZUH_VERIFY_SSL = env.bool("WAZUH_VERIFY_SSL", default=False)
