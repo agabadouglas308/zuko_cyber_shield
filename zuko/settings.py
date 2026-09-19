@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "axes",
     "apps.orgs",
     "apps.catalog",
     "apps.assessments",
@@ -35,6 +36,12 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "axes.middleware.AxesMiddleware",
+]
+
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]
 
 ROOT_URLCONF = "zuko.urls"
@@ -164,3 +171,12 @@ EMAIL_USE_TLS = env.bool("DJANGO_EMAIL_USE_TLS", default=True)
 GROQ_API_KEY = env("GROQ_API_KEY", default="")
 GROQ_MODEL = env("GROQ_MODEL", default="llama-3.3-70b-versatile")
 
+# ---------------------------------------------------------------------------
+# django-axes — login rate limiting
+# ---------------------------------------------------------------------------
+AXES_FAILURE_LIMIT = 5                 # lock after 5 failed attempts
+AXES_COOLOFF_TIME = 1                  # lock lasts 1 hour
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]   # lock the (username, IP) pair
+AXES_RESET_ON_SUCCESS = True           # successful login clears the counter
+AXES_ENABLE_ACCESS_FAILURE_LOG = True  # log failed attempts
+AXES_LOCKOUT_TEMPLATE = None           # use default 403 page
