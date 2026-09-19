@@ -122,3 +122,87 @@ def alert_triage(request, pk):
         request, f"Alert marked as {alert.get_triage_status_display()}."
     )
     return redirect("soc:alert_detail", pk=pk)
+
+
+# ---------------------------------------------------------------------------
+# Response actions
+# ---------------------------------------------------------------------------
+
+from apps.orgs.permissions import can_admin
+from apps.soc.models import ResponseAction
+from apps.soc.services.response import execute_action
+
+
+@login_required
+@require_POST
+def alert_respond(request, pk):
+    """Trigger a response action from the alert detail page. Admin only."""
+    alert = get_object_or_404(SocAlert, pk=pk)
+    if not can_admin(request.user, alert.organization):
+        raise Http404()
+
+    action_type = request.POST.get("action_type", "")
+    if action_type not in dict(ResponseAction.ActionType.choices):
+        messages.error(request, "Invalid action type.")
+        return redirect("soc:alert_detail", pk=pk)
+
+    # Determine the target based on the action
+    if action_type == ResponseAction.ActionType.BLOCK_IP:
+        target = request.POST.get("target", "").strip()
+        if not target:
+            messages.error(request, "An IP address is required.")
+            return redirect("soc:alert_detail", pk=pk)
+    elif action_type == ResponseAction.ActionType.ISOLATE_HOST:
+        target = alert.wazuh_agent_id
+        if not target:
+            messages.error(request, "This alert has no agent to isolate.")
+            return redirect("soc:alert_detail", pk=pk)
+    elif action_type == ResponseAction.ActionType.RESTART_AGENT:
+        target = alert.wazuh_agent_id
+    elif action_type == ResponseAction.ActionType.DISABLE_ACCOUNT:
+        target = request.POST.get("target", "").strip()
+        if not target:
+            messages.error(request, "A username is required.")
+            return redirect("soc:alert_detail", pk=pk)
+    else:
+        target = ""
+
+    action = execute_action(
+        organization=alert.organization,
+        action_type=action_type,
+        target=target,
+        user=request.user,
+        alert=alert,
+        agent=alert.agent,
+    )
+
+    if action.status == ResponseAction.Status.SUCCESS:
+        messages.success(
+            request,
+            f"{action.get_action_type_display()} succeeded on {target}.",
+        )
+    else:
+        messages.error(
+            request,
+            f"{action.get_action_type_display()} failed: {action.error_message[:200]}",
+        )
+
+    return redirect("soc:alert_detail", pk=pk)
+
+
+@login_required
+def response_history(request, slug):
+    """List all response actions for an organization."""
+    org = get_object_or_404(Organization, slug=slug)
+    if not can_view(request.user, org):
+        raise Http404()
+
+    actions = ResponseAction.objects.filter(
+        organization=org
+    ).select_related("alert", "agent", "requested_by").order_by("-requested_at")[:200]
+
+    return render(request, "soc/response_history.html", {
+        "organization": org,
+        "actions": actions,
+        "can_admin": can_admin(request.user, org),
+    })

@@ -142,3 +142,61 @@ class SocAlert(models.Model):
             self.Severity.HIGH: "High",
             self.Severity.CRITICAL: "Critical",
         }[self.severity]
+
+
+class ResponseAction(models.Model):
+    """A response action taken against a Wazuh agent, IP, or account.
+
+    Created before the Wazuh call and updated after. Every row is an
+    immutable record of what was attempted, by whom, and what happened.
+    """
+
+    class ActionType(models.TextChoices):
+        ISOLATE_HOST = "isolate_host", "Isolate host"
+        BLOCK_IP = "block_ip", "Block IP"
+        DISABLE_ACCOUNT = "disable_account", "Disable account"
+        RESTART_AGENT = "restart_agent", "Restart agent"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        SUCCESS = "success", "Success"
+        FAILED = "failed", "Failed"
+
+    organization = models.ForeignKey(
+        "orgs.Organization", on_delete=models.CASCADE,
+        related_name="response_actions",
+    )
+    alert = models.ForeignKey(
+        SocAlert, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="response_actions",
+    )
+    agent = models.ForeignKey(
+        SocAgent, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="response_actions",
+    )
+
+    action_type = models.CharField(max_length=32, choices=ActionType.choices)
+    target = models.CharField(max_length=255)  # IP, username, or agent id
+    parameters = models.JSONField(default=dict, blank=True)
+
+    status = models.CharField(
+        max_length=16, choices=Status.choices, default=Status.PENDING,
+    )
+    wazuh_response = models.TextField(blank=True)
+    error_message = models.TextField(blank=True)
+
+    requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+",
+    )
+    requested_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-requested_at"]
+        indexes = [
+            models.Index(fields=["organization", "-requested_at"]),
+            models.Index(fields=["organization", "status"]),
+        ]
+
+    def __str__(self):
+        return f"{self.get_action_type_display()} → {self.target} [{self.status}]"

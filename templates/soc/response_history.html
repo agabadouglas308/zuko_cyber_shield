@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Response history — {{ organization.name }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-5xl">
+
+  <div class="mb-6 flex items-end justify-between">
+    <div>
+      <div class="text-xs uppercase tracking-wide text-slate-500">Detection · {{ organization.name }}</div>
+      <h1 class="text-xl font-semibold">Response history</h1>
+    </div>
+    <a href="{% url 'soc:alerts' slug=organization.slug %}"
+       class="rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50">
+      Alerts
+    </a>
+  </div>
+
+  {% if actions %}
+  <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <tr>
+          <th class="px-4 py-2">When</th>
+          <th class="px-4 py-2">Action</th>
+          <th class="px-4 py-2">Target</th>
+          <th class="px-4 py-2">Status</th>
+          <th class="px-4 py-2">By</th>
+          <th class="px-4 py-2">Alert</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in actions %}
+        <tr class="border-t border-slate-100 hover:bg-slate-50">
+          <td class="px-4 py-2 text-xs text-slate-500 whitespace-nowrap">{{ a.requested_at|date:"Y-m-d H:i:s" }}</td>
+          <td class="px-4 py-2">{{ a.get_action_type_display }}</td>
+          <td class="px-4 py-2 font-mono text-xs">{{ a.target }}</td>
+          <td class="px-4 py-2">
+            {% if a.status == 'success' %}
+              <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Success</span>
+            {% elif a.status == 'failed' %}
+              <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">Failed</span>
+            {% else %}
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">Pending</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-2 text-slate-500 text-xs">{{ a.requested_by.username }}</td>
+          <td class="px-4 py-2">
+            {% if a.alert %}
+              <a href="{% url 'soc:alert_detail' pk=a.alert.pk %}" class="text-xs text-slate-700 hover:underline">
+                {{ a.alert.rule_id }}
+              </a>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="rounded-lg border border-dashed border-slate-300 bg-white p-12 text-center">
+    <p class="text-slate-500">No response actions have been taken yet.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

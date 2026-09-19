@@ -84,6 +84,12 @@ class WazuhClient:
     def get(self, path, **params):
         return self._request("GET", path, params=params)
 
+    def put(self, path, json=None):
+        return self._request("PUT", path, json=json)
+
+    def post(self, path, json=None):
+        return self._request("POST", path, json=json)
+
     def manager_info(self):
         return self.get("/manager/info")["data"]["affected_items"][0]
 
