@@ -149,6 +149,8 @@ LOGGING = {
         "django.security": {"level": "WARNING", "handlers": ["console"], "propagate": False},
         "apps": {"level": "INFO", "handlers": ["console"], "propagate": False},
     },
+    # Sentry picks up uncaught exceptions through its Django integration
+    # automatically. No logger changes required.
 }
 
 # ---------------------------------------------------------------------------
@@ -180,3 +182,26 @@ AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]   # lock the (username, I
 AXES_RESET_ON_SUCCESS = True           # successful login clears the counter
 AXES_ENABLE_ACCESS_FAILURE_LOG = True  # log failed attempts
 AXES_LOCKOUT_TEMPLATE = None           # use default 403 page
+
+# ---------------------------------------------------------------------------
+# Sentry — error tracking
+# ---------------------------------------------------------------------------
+import sentry_sdk
+
+SENTRY_DSN = env("SENTRY_DSN", default="")
+SENTRY_ENVIRONMENT = env("SENTRY_ENVIRONMENT", default="development")
+SENTRY_TRACES_SAMPLE_RATE = env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.0)
+
+if SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        environment=SENTRY_ENVIRONMENT,
+        traces_sample_rate=SENTRY_TRACES_SAMPLE_RATE,
+        # Do not send PII (email addresses, IPs) by default — this is a
+        # compliance tool, and customers will care about data handling.
+        send_default_pii=False,
+        # Attach stack locals only in DEBUG — in prod, locals could contain
+        # sensitive values like passwords or tokens.
+        include_local_variables=DEBUG,
+    )
+
