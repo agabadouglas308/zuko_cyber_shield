@@ -13,6 +13,10 @@
          class="rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50">
         Compliance dashboard
       </a>
+      <a href="{% url 'soc:alerts' slug=organization.slug %}"
+         class="rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50">
+        Alerts
+      </a>
       <form method="post" action="{% url 'soc:sync_now' slug=organization.slug %}">
         {% csrf_token %}
         <button class="rounded bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700">
