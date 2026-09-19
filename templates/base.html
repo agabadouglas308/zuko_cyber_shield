@@ -20,6 +20,8 @@
             {% if forloop.first %}
               <a href="{% url 'orgs:dashboard' slug=m.organization.slug %}"
                  class="text-slate-500 hover:text-slate-800">Dashboard</a>
+              <a href="{% url 'soc:dashboard' slug=m.organization.slug %}"
+                 class="text-slate-500 hover:text-slate-800">SOC</a>
               {% if m.role == 'admin' %}
                 <a href="{% url 'orgs:members' slug=m.organization.slug %}"
                    class="text-slate-500 hover:text-slate-800">Members</a>

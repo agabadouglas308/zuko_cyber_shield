@@ -52,6 +52,7 @@ urlpatterns = [
     ),
 
     path("orgs/", include("apps.orgs.urls")),
+    path("soc/", include("apps.soc.urls")),
     path("", include("apps.assessments.urls")),
 ]
 
