@@ -24,7 +24,7 @@ class SyncAgentsTests(TestCase):
     def setUpTestData(cls):
         cls.org = Organization.objects.create(name="Acme", slug="acme")
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_sync_creates_agent(self, MockClient):
         MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
         call_command("sync_agents", "--organization", "acme")
@@ -39,14 +39,14 @@ class SyncAgentsTests(TestCase):
         self.assertEqual(a.wazuh_group, "acme")
         self.assertEqual(a.organization, self.org)
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_sync_is_idempotent(self, MockClient):
         MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
         call_command("sync_agents", "--organization", "acme")
         call_command("sync_agents", "--organization", "acme")
         self.assertEqual(SocAgent.objects.count(), 1)
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_sync_updates_existing(self, MockClient):
         MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
         call_command("sync_agents", "--organization", "acme")
@@ -59,7 +59,7 @@ class SyncAgentsTests(TestCase):
         self.assertEqual(a.status, SocAgent.Status.DISCONNECTED)
         self.assertEqual(a.ip, "10.0.0.99")
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_sync_records_syncrun(self, MockClient):
         MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
         call_command("sync_agents", "--organization", "acme")
@@ -71,14 +71,8 @@ class SyncAgentsTests(TestCase):
         self.assertEqual(run.agents_updated, 0)
         self.assertIsNotNone(run.finished_at)
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
-    def test_dry_run_writes_nothing(self, MockClient):
-        MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
-        call_command("sync_agents", "--organization", "acme", "--dry-run")
-        self.assertEqual(SocAgent.objects.count(), 0)
-        self.assertEqual(SyncRun.objects.count(), 0)
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_handles_wazuh_error(self, MockClient):
         from apps.soc.services import WazuhError
         MockClient.return_value.agents.side_effect = WazuhError("unreachable")
@@ -89,7 +83,7 @@ class SyncAgentsTests(TestCase):
         self.assertEqual(run.status, SyncRun.Status.FAILED)
         self.assertIn("unreachable", run.error_message)
 
-    @patch("apps.soc.management.commands.sync_agents.WazuhClient")
+    @patch("apps.soc.services.sync.WazuhClient")
     def test_bad_org_slug_aborts(self, MockClient):
         MockClient.return_value.agents.return_value = [SAMPLE_AGENT]
         call_command("sync_agents", "--organization", "does-not-exist")

@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import render
+from django.views.decorators.http import require_POST
 
 from apps.orgs.models import Organization
 from apps.orgs.permissions import can_view
@@ -32,3 +33,34 @@ def soc_dashboard(request, slug):
         "counts": counts,
         "recent_syncs": recent_syncs,
     })
+
+
+@login_required
+@require_POST
+def sync_now(request, slug):
+    """Trigger a Wazuh sync for one organization. Admin-only."""
+    from django.contrib import messages
+    from django.shortcuts import redirect
+
+    from apps.orgs.permissions import can_admin
+
+    from .services.sync import sync_agents
+
+    org = Organization.objects.filter(slug=slug).first()
+    if org is None:
+        raise Http404()
+    if not can_admin(request.user, org):
+        raise Http404()
+
+    run = sync_agents(organization=org, triggered_by=request.user)
+
+    if run.status == run.Status.SUCCESS:
+        messages.success(
+            request,
+            f"Sync complete. {run.agents_seen} seen, "
+            f"{run.agents_added} added, {run.agents_updated} updated."
+        )
+    else:
+        messages.error(request, f"Sync failed: {run.error_message}")
+
+    return redirect("soc:dashboard", slug=slug)

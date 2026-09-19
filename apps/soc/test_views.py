@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -68,3 +70,72 @@ class SocDashboardTests(TestCase):
         resp = self.client.get(reverse("soc:dashboard", kwargs={"slug": self.org.slug}))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Success")
+
+
+class SyncNowTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.org = Organization.objects.create(name="Acme", slug="acme")
+        cls.admin = User.objects.create_user("a@example.com", password="pw")
+        cls.viewer = User.objects.create_user("v@example.com", password="pw")
+        cls.outsider = User.objects.create_user("o@example.com", password="pw")
+        Membership.objects.create(
+            user=cls.admin, organization=cls.org, role=Membership.Role.ADMIN,
+        )
+        Membership.objects.create(
+            user=cls.viewer, organization=cls.org, role=Membership.Role.VIEWER,
+        )
+
+    def _url(self):
+        return reverse("soc:sync_now", kwargs={"slug": self.org.slug})
+
+    def test_requires_login(self):
+        self.client.logout()
+        resp = self.client.post(self._url())
+        self.assertEqual(resp.status_code, 302)
+        self.assertIn("/login/", resp.url)
+
+    def test_viewer_forbidden(self):
+        self.client.force_login(self.viewer)
+        resp = self.client.post(self._url())
+        self.assertEqual(resp.status_code, 404)
+        self.assertEqual(SyncRun.objects.count(), 0)
+
+    def test_outsider_forbidden(self):
+        self.client.force_login(self.outsider)
+        resp = self.client.post(self._url())
+        self.assertEqual(resp.status_code, 404)
+
+    def test_get_method_not_allowed(self):
+        self.client.force_login(self.admin)
+        resp = self.client.get(self._url())
+        self.assertEqual(resp.status_code, 405)
+
+    @patch("apps.soc.services.sync.WazuhClient")
+    def test_admin_triggers_successful_sync(self, MockClient):
+        MockClient.return_value.agents.return_value = [{
+            "id": "001", "name": "test-agent", "status": "active",
+            "ip": "10.0.0.1",
+        }]
+        self.client.force_login(self.admin)
+        resp = self.client.post(self._url(), follow=True)
+        self.assertEqual(resp.status_code, 200)
+
+        run = SyncRun.objects.latest("id")
+        self.assertEqual(run.status, SyncRun.Status.SUCCESS)
+        self.assertEqual(run.triggered_by, self.admin)
+        self.assertEqual(SocAgent.objects.count(), 1)
+        self.assertContains(resp, "Sync complete")
+
+    @patch("apps.soc.services.sync.WazuhClient")
+    def test_admin_sees_error_on_sync_failure(self, MockClient):
+        from apps.soc.services import WazuhError
+        MockClient.return_value.agents.side_effect = WazuhError("nope")
+
+        self.client.force_login(self.admin)
+        resp = self.client.post(self._url(), follow=True)
+        self.assertEqual(resp.status_code, 200)
+
+        run = SyncRun.objects.latest("id")
+        self.assertEqual(run.status, SyncRun.Status.FAILED)
+        self.assertContains(resp, "Sync failed")
