@@ -22,6 +22,22 @@
       </div>
     </div>
 
+    {# Current derived status #}
+    <div class="mb-4 flex items-center gap-2 text-sm">
+      <span class="text-slate-500">Current status:</span>
+      {% if object.status == 'met' %}
+        <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">Met</span>
+      {% elif object.status == 'not_met' %}
+        <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">Not Met</span>
+      {% elif object.status == 'partial' %}
+        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">Partially Met</span>
+      {% elif object.status == 'na' %}
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">Not Applicable</span>
+      {% else %}
+        <span class="rounded-full bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-400">Not Assessed</span>
+      {% endif %}
+    </div>
+
     {% if form.non_field_errors %}
     <div class="mb-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
       {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
@@ -31,30 +47,62 @@
     <form method="post" action="" class="space-y-5">
       {% csrf_token %}
 
-      <div class="text-sm">
-        <label for="{{ form.status.id_for_label }}" class="font-medium text-slate-700">Status</label>
-        {{ form.status }}
-        {% for err in form.status.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
-      </div>
+      {# ---------- Sub-objective checklist OR fallback status ---------- #}
+      {% if form.objective_fields %}
+        <div>
+          <div class="mb-3 flex items-baseline gap-2">
+            <span class="text-sm font-semibold text-slate-800">Assessment objectives</span>
+            <span class="text-xs text-slate-500">per NIST SP 800-171A</span>
+          </div>
+          <p class="mb-4 text-xs text-slate-500">
+            Mark each objective. The control status is derived automatically —
+            you don't pick Met / Not Met yourself.
+          </p>
 
-      {# ---- AI helper panel ---- #}
+          <div class="space-y-3">
+            {% for obj in form.objective_fields %}
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="font-mono text-xs font-medium text-slate-700">{{ obj.id }}</span>
+                  <span class="text-sm text-slate-800">{{ obj.text }}</span>
+                </div>
+                <div class="objective-radios">{{ obj.field }}</div>
+                {% if obj.partial_field %}
+                  <label class="mt-2 flex items-center gap-2 text-xs text-slate-700">
+                    {{ obj.partial_field }}
+                    <span>{{ obj.partial_field.label }}</span>
+                  </label>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="text-sm">
+          <label for="{{ form.status.id_for_label }}" class="font-medium text-slate-700">Status</label>
+          {{ form.status }}
+          {% for err in form.status.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
+          <p class="mt-1 text-xs text-slate-500">
+            This control has no sub-objectives defined yet. Mark the overall status manually.
+          </p>
+        </div>
+      {% endif %}
+
+      {# ---------- AI drafting panel ---------- #}
       <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wide text-blue-900">AI drafting</span>
           <span class="text-xs text-blue-800">Draft only — review and edit before saving</span>
         </div>
-
         <p class="mt-2 text-xs text-blue-900">
           Describe in plain English how your organization actually implements this control.
           The AI will draft a formal narrative. Edit the result before saving.
         </p>
-
         <div class="mt-3">
           <textarea id="ai-description" rows="3"
                     class="w-full rounded border border-blue-300 bg-white px-3 py-2 text-sm"
                     placeholder="e.g. We use Microsoft Entra ID with conditional access. All admin accounts require MFA via Authenticator app..."></textarea>
         </div>
-
         <div class="mt-2 flex items-center justify-between">
           <div id="ai-status" class="text-xs text-blue-900"></div>
           <button type="button" id="ai-draft-btn"
@@ -64,16 +112,18 @@
         </div>
       </div>
 
+      {# ---------- Narrative ---------- #}
       <div class="text-sm">
         <label for="{{ form.narrative.id_for_label }}" class="font-medium text-slate-700">Implementation narrative</label>
         {{ form.narrative }}
         {% for err in form.narrative.errors %}<div class="mt-1 text-xs text-red-600">{{ err }}</div>{% endfor %}
       </div>
 
-      <div id="poam-fields" class="space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-4">
+      {# ---------- POA&M (visible when needed) ---------- #}
+      <div id="poam-fields" class="space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-4" style="display: none;">
         <div class="flex items-center gap-2">
           <span class="text-xs font-semibold uppercase tracking-wide text-amber-900">Plan of Action &amp; Milestones</span>
-          <span class="text-xs text-amber-800">Required when status is Not Met</span>
+          <span class="text-xs text-amber-800">Required when a gap exists</span>
         </div>
 
         <div class="text-sm">
@@ -103,7 +153,7 @@
     </form>
   </div>
 
-  {# Evidence panel #}
+  {# ---------- Evidence ---------- #}
   <div class="mt-6 rounded-lg border border-slate-200 bg-white p-6">
     <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Evidence</h2>
 
@@ -154,17 +204,56 @@
   </div>
 </div>
 
+<style>
+  /* Lay out radio options horizontally with consistent spacing */
+  .objective-radios > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .objective-radios > div > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+  .objective-radios input[type="radio"] {
+    margin: 0;
+  }
+</style>
+
 <script>
   // ---- POA&M visibility ---- //
   (function () {
-    var statusSelect = document.getElementById('{{ form.status.id_for_label }}');
     var poam = document.getElementById('poam-fields');
-    if (!statusSelect || !poam) return;
-    function toggle() {
-      poam.style.display = (statusSelect.value === 'not_met') ? 'block' : 'none';
+    if (!poam) return;
+
+    function updatePoam() {
+      var needsPoam = false;
+
+      // Case 1: sub-objectives present — any OTHER_THAN_SATISFIED
+      var radios = document.querySelectorAll('.objective-radios input[type="radio"]:checked');
+      radios.forEach(function (r) {
+        if (r.value === 'other_than_satisfied') needsPoam = true;
+      });
+
+      // Case 2: fallback status dropdown
+      var statusSelect = document.querySelector('select[name="status"]');
+      if (statusSelect && statusSelect.value === 'not_met') needsPoam = true;
+
+      poam.style.display = needsPoam ? 'block' : 'none';
     }
-    statusSelect.addEventListener('change', toggle);
-    toggle();
+
+    // Run on load
+    updatePoam();
+
+    // React to any change
+    document.querySelectorAll('.objective-radios input[type="radio"]').forEach(function (r) {
+      r.addEventListener('change', updatePoam);
+    });
+    var statusSelect = document.querySelector('select[name="status"]');
+    if (statusSelect) statusSelect.addEventListener('change', updatePoam);
   })();
 
   // ---- AI drafting ---- //
@@ -189,8 +278,6 @@
     btn.addEventListener('click', function () {
       var text = desc.value.trim();
       if (!text) { setStatus('Describe your implementation first.', 'error'); return; }
-
-      // Warn before overwriting existing narrative
       if (narrative.value.trim() && !confirm('This will replace the current narrative. Continue?')) {
         return;
       }
@@ -212,12 +299,8 @@
         narrative.value = res.data.draft;
         setStatus('Draft ready — review and edit before saving.', 'success');
       })
-      .catch(function () {
-        setStatus('Network error. Please try again.', 'error');
-      })
-      .finally(function () {
-        btn.disabled = false;
-      });
+      .catch(function () { setStatus('Network error. Please try again.', 'error'); })
+      .finally(function () { btn.disabled = false; });
     });
   })();
 </script>

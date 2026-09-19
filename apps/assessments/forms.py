@@ -3,7 +3,14 @@ from datetime import timedelta
 from django import forms
 from django.utils import timezone
 
-from .models import ControlResult, Evidence, POAMEntry
+from .models import ControlResult, Evidence, ObjectiveResult, POAMEntry
+
+
+ALLOWED_EVIDENCE_EXTENSIONS = {
+    ".pdf", ".png", ".jpg", ".jpeg", ".gif",
+    ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv",
+}
+MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
 
 
 class ControlResultForm(forms.ModelForm):
@@ -32,11 +39,8 @@ class ControlResultForm(forms.ModelForm):
 
     class Meta:
         model = ControlResult
-        fields = ["status", "narrative"]
+        fields = ["narrative"]
         widgets = {
-            "status": forms.Select(attrs={
-                "class": "mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm",
-            }),
             "narrative": forms.Textarea(attrs={
                 "rows": 6,
                 "class": "mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm font-mono",
@@ -44,18 +48,9 @@ class ControlResultForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        self._user = kwargs.pop("user", None)
         super().__init__(*args, **kwargs)
 
-        control = self.instance.control if self.instance and self.instance.pk else None
-
-        # 1. Partial only valid on controls with a partial_rule
-        if control and not control.partial_rule:
-            self.fields["status"].choices = [
-                (v, l) for v, l in self.fields["status"].choices
-                if v != ControlResult.Status.PARTIAL
-            ]
-
-        # 2. Pre-fill POA&M fields from an existing entry
         if self.instance and self.instance.pk:
             try:
                 poam = self.instance.poam
@@ -65,23 +60,102 @@ class ControlResultForm(forms.ModelForm):
             except POAMEntry.DoesNotExist:
                 pass
 
-        # 3. Default target date = today + 90 days
         if not self.fields["target_date"].initial:
             self.fields["target_date"].initial = timezone.now().date() + timedelta(days=90)
 
-    def clean(self):
-        cleaned = super().clean()
-        status = cleaned.get("status")
         control = self.instance.control if self.instance and self.instance.pk else None
+        if not control:
+            return
 
-        if (status == ControlResult.Status.PARTIAL
-                and control and not control.partial_rule):
-            raise forms.ValidationError(
-                f"Control {control.control_id} does not support partial status. "
-                f"Partial credit applies only to MFA (3.5.3) and FIPS cryptography (3.13.11)."
+        if control.objectives:
+            self._add_objective_fields(control)
+        else:
+            self._add_status_fallback_field(control)
+
+    def _add_status_fallback_field(self, control):
+        choices = [
+            (v, l) for v, l in ControlResult.Status.choices
+            if v != ControlResult.Status.PARTIAL or control.partial_rule
+        ]
+        self.fields["status"] = forms.ChoiceField(
+            choices=choices,
+            initial=self.instance.status,
+            widget=forms.Select(attrs={
+                "class": "mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm",
+            }),
+        )
+
+    def _add_objective_fields(self, control):
+        existing = {o.objective_id: o for o in self.instance.objective_results.all()}
+        self.objective_fields = []
+
+        for obj in control.objectives:
+            obj_id = obj["id"]
+            key = obj_id.replace(".", "_").replace("[", "_").replace("]", "")
+            field_name = f"obj__{key}"
+
+            initial = existing.get(obj_id)
+            current = initial.result if initial else ObjectiveResult.Result.NOT_ASSESSED
+
+            self.fields[field_name] = forms.ChoiceField(
+                choices=[
+                    (ObjectiveResult.Result.SATISFIED, "Satisfied"),
+                    (ObjectiveResult.Result.OTHER_THAN_SATISFIED, "Other Than Satisfied"),
+                    (ObjectiveResult.Result.NOT_APPLICABLE, "Not Applicable"),
+                    (ObjectiveResult.Result.NOT_ASSESSED, "Not Assessed"),
+                ],
+                initial=current,
+                required=False,
+                widget=forms.RadioSelect(attrs={
+                    "class": "mt-1 flex flex-wrap gap-4 text-sm",
+                }),
             )
 
-        if status == ControlResult.Status.NOT_MET:
+            partial_field_name = None
+            partial_field = None
+            if control.partial_rule:
+                partial_field_name = f"partial__{key}"
+                self.fields[partial_field_name] = forms.BooleanField(
+                    required=False,
+                    initial=initial.is_partial if initial else False,
+                    label="Partially met (partial credit applies)",
+                    widget=forms.CheckboxInput(attrs={"class": "rounded border-slate-300"}),
+                )
+                partial_field = self[partial_field_name]
+
+            self.objective_fields.append({
+                "id": obj_id,
+                "text": obj["text"],
+                "field_name": field_name,
+                "field": self[field_name],
+                "partial_field_name": partial_field_name,
+                "partial_field": partial_field,
+            })
+
+    def clean(self):
+        cleaned = super().clean()
+        control = self.instance.control if self.instance and self.instance.pk else None
+        if not control:
+            return cleaned
+
+        if not control.objectives:
+            status = cleaned.get("status")
+            if status == ControlResult.Status.PARTIAL and not control.partial_rule:
+                raise forms.ValidationError(
+                    f"Control {control.control_id} does not support partial status."
+                )
+
+        needs_poam = False
+        if control.objectives:
+            for obj in control.objectives:
+                key = obj["id"].replace(".", "_").replace("[", "_").replace("]", "")
+                if cleaned.get(f"obj__{key}") == ObjectiveResult.Result.OTHER_THAN_SATISFIED:
+                    needs_poam = True
+                    break
+        else:
+            needs_poam = cleaned.get("status") == ControlResult.Status.NOT_MET
+
+        if needs_poam:
             if not cleaned.get("remediation"):
                 self.add_error("remediation", "Required when status is Not Met.")
             if not cleaned.get("owner"):
@@ -94,11 +168,41 @@ class ControlResultForm(forms.ModelForm):
         return cleaned
 
     def save(self, commit=True):
-        result = super().save(commit=commit)
+        result = super().save(commit=False)
+
+        if "status" in self.cleaned_data:
+            result.status = self.cleaned_data["status"]
+
         if not commit:
             return result
 
-        if self.cleaned_data.get("status") == ControlResult.Status.NOT_MET:
+        result.save()
+
+        control = result.control
+        if control.objectives:
+            for obj in control.objectives:
+                obj_id = obj["id"]
+                key = obj_id.replace(".", "_").replace("[", "_").replace("]", "")
+                value = self.cleaned_data.get(f"obj__{key}")
+                if value is None:
+                    continue
+
+                is_partial = False
+                if control.partial_rule:
+                    is_partial = bool(self.cleaned_data.get(f"partial__{key}"))
+
+                ObjectiveResult.objects.update_or_create(
+                    control_result=result,
+                    objective_id=obj_id,
+                    defaults={
+                        "result": value,
+                        "is_partial": is_partial,
+                        "updated_by": self._user,
+                    },
+                )
+
+        result.refresh_from_db()
+        if result.status == ControlResult.Status.NOT_MET:
             POAMEntry.objects.update_or_create(
                 result=result,
                 defaults={
@@ -111,13 +215,6 @@ class ControlResultForm(forms.ModelForm):
             POAMEntry.objects.filter(result=result).delete()
 
         return result
-
-
-ALLOWED_EVIDENCE_EXTENSIONS = {
-    ".pdf", ".png", ".jpg", ".jpeg", ".gif",
-    ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv",
-}
-MAX_EVIDENCE_SIZE = 10 * 1024 * 1024  # 10 MB
 
 
 class EvidenceForm(forms.ModelForm):

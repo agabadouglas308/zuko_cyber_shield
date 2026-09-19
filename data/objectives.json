@@ -1,0 +1,1521 @@
+{
+  "controls": {
+    "3.1.1": [
+      {
+        "id": "3.1.1[a]",
+        "text": "authorized users are identified."
+      },
+      {
+        "id": "3.1.1[b]",
+        "text": "processes acting on behalf of authorized users are identified."
+      },
+      {
+        "id": "3.1.1[c]",
+        "text": "devices (and other systems) authorized to connect to the system are identified."
+      },
+      {
+        "id": "3.1.1[d]",
+        "text": "system access is limited to authorized users."
+      },
+      {
+        "id": "3.1.1[e]",
+        "text": "system access is limited to processes acting on behalf of authorized users."
+      },
+      {
+        "id": "3.1.1[f]",
+        "text": "system access is limited to authorized devices (including other systems)."
+      }
+    ],
+    "3.1.10": [
+      {
+        "id": "3.1.10[a]",
+        "text": "the period of inactivity after which the system initiates a session lock is defined."
+      },
+      {
+        "id": "3.1.10[b]",
+        "text": "access to the system and viewing of data is prevented by initiating a session lock after the defined period of inactivity."
+      },
+      {
+        "id": "3.1.10[c]",
+        "text": "previously visible information is concealed via a pattern-hiding display after the defined period of inactivity."
+      }
+    ],
+    "3.1.11": [
+      {
+        "id": "3.1.11[a]",
+        "text": "conditions requiring a user session to terminate are defined."
+      },
+      {
+        "id": "3.1.11[b]",
+        "text": "a user session is automatically terminated after any of the defined conditions occur."
+      }
+    ],
+    "3.1.12": [
+      {
+        "id": "3.1.12[a]",
+        "text": "remote access sessions are permitted. the types of permitted remote access are identified."
+      },
+      {
+        "id": "3.1.12[c]",
+        "text": "remote access sessions are controlled."
+      },
+      {
+        "id": "3.1.12[d]",
+        "text": "remote access sessions are monitored."
+      }
+    ],
+    "3.1.13": [
+      {
+        "id": "3.1.13[a]",
+        "text": "sessions are identified. cryptographic mechanisms to protect the confidentiality of remote access"
+      },
+      {
+        "id": "3.1.13[b]",
+        "text": "sessions are implemented."
+      }
+    ],
+    "3.1.14": [
+      {
+        "id": "3.1.14[a]",
+        "text": "managed access control points are identified and implemented."
+      },
+      {
+        "id": "3.1.14[b]",
+        "text": "remote access is routed through managed network access control points."
+      }
+    ],
+    "3.1.15": [
+      {
+        "id": "3.1.15[a]",
+        "text": "privileged commands authorized for remote execution are identified."
+      },
+      {
+        "id": "3.1.15[b]",
+        "text": "security-relevant information authorized to be accessed remotely is identified."
+      },
+      {
+        "id": "3.1.15[c]",
+        "text": "the execution of the identified privileged commands via remote access is authorized."
+      },
+      {
+        "id": "3.1.15[d]",
+        "text": "access to the identified security-relevant information via remote access is authorized."
+      }
+    ],
+    "3.1.16": [
+      {
+        "id": "3.1.16[a]",
+        "text": "wireless access points are identified."
+      },
+      {
+        "id": "3.1.16[b]",
+        "text": "wireless access is authorized prior to allowing such connections."
+      }
+    ],
+    "3.1.17": [
+      {
+        "id": "3.1.17[a]",
+        "text": "wireless access to the system is protected using authentication."
+      },
+      {
+        "id": "3.1.17[b]",
+        "text": "wireless access to the system is protected using encryption."
+      }
+    ],
+    "3.1.18": [
+      {
+        "id": "3.1.18[a]",
+        "text": "mobile devices that process, store, or transmit CUI are identified."
+      },
+      {
+        "id": "3.1.18[b]",
+        "text": "mobile device connections are authorized."
+      },
+      {
+        "id": "3.1.18[c]",
+        "text": "mobile device connections are monitored and logged."
+      }
+    ],
+    "3.1.19": [
+      {
+        "id": "3.1.19[a]",
+        "text": "mobile devices and mobile computing platforms that process, store, or transmit CUI are identified."
+      },
+      {
+        "id": "3.1.19[b]",
+        "text": "encryption is employed to protect CUI on identified mobile devices and mobile computing platforms."
+      }
+    ],
+    "3.1.2": [
+      {
+        "id": "3.1.2[a]",
+        "text": "the types of transactions and functions that authorized users are permitted to execute are defined."
+      },
+      {
+        "id": "3.1.2[b]",
+        "text": "system access is limited to the defined types of transactions and functions for authorized users."
+      }
+    ],
+    "3.1.20": [
+      {
+        "id": "3.1.20[a]",
+        "text": "connections to external systems are identified."
+      },
+      {
+        "id": "3.1.20[b]",
+        "text": "the use of external systems is identified."
+      },
+      {
+        "id": "3.1.20[c]",
+        "text": "connections to external systems are verified."
+      },
+      {
+        "id": "3.1.20[d]",
+        "text": "the use of external systems is verified."
+      },
+      {
+        "id": "3.1.20[e]",
+        "text": "connections to external systems are controlled/limited."
+      },
+      {
+        "id": "3.1.20[f]",
+        "text": "the use of external systems is controlled/limited."
+      }
+    ],
+    "3.1.21": [
+      {
+        "id": "3.1.21[a]",
+        "text": "the use of portable storage devices containing CUI on external systems is identified and documented."
+      },
+      {
+        "id": "3.1.21[b]",
+        "text": "limits on the use of portable storage devices containing CUI on external systems are defined."
+      },
+      {
+        "id": "3.1.21[c]",
+        "text": "the use of portable storage devices containing CUI on external systems is limited as defined."
+      }
+    ],
+    "3.1.22": [
+      {
+        "id": "3.1.22[a]",
+        "text": "individuals authorized to post or process information on publicly accessible systems are identified."
+      },
+      {
+        "id": "3.1.22[b]",
+        "text": "procedures to ensure CUI is not posted or processed on publicly accessible systems are identified."
+      },
+      {
+        "id": "3.1.22[c]",
+        "text": "a review process is in place prior to posting of any content to publicly accessible systems."
+      },
+      {
+        "id": "3.1.22[d]",
+        "text": "content on publicly accessible systems is reviewed to ensure that it does not include CUI."
+      },
+      {
+        "id": "3.1.22[e]",
+        "text": "mechanisms are in place to remove and address improper posting of CUI."
+      }
+    ],
+    "3.1.3": [
+      {
+        "id": "3.1.3[a]",
+        "text": "information flow control policies are defined."
+      },
+      {
+        "id": "3.1.3[b]",
+        "text": "methods and enforcement mechanisms for controlling the flow of CUI are defined."
+      },
+      {
+        "id": "3.1.3[c]",
+        "text": "designated sources and destinations (e.g., networks, individuals, and devices) for CUI within the system and between interconnected systems are identified."
+      },
+      {
+        "id": "3.1.3[d]",
+        "text": "authorizations for controlling the flow of CUI are defined."
+      },
+      {
+        "id": "3.1.3[e]",
+        "text": "approved authorizations for controlling the flow of CUI are enforced."
+      },
+      {
+        "id": "3.1.3[a]",
+        "text": "information flow control policies are defined."
+      },
+      {
+        "id": "3.1.3[b]",
+        "text": "methods and enforcement mechanisms for controlling the flow of CUI are defined."
+      },
+      {
+        "id": "3.1.3[c]",
+        "text": "designated sources and destinations (e.g., networks, individuals, and devices) for CUI within the system and between interconnected systems are identified."
+      },
+      {
+        "id": "3.1.3[d]",
+        "text": "authorizations for controlling the flow of CUI are defined."
+      },
+      {
+        "id": "3.1.3[e]",
+        "text": "approved authorizations for controlling the flow of CUI are enforced."
+      }
+    ],
+    "3.1.4": [
+      {
+        "id": "3.1.4[a]",
+        "text": "the duties of individuals requiring separation are defined."
+      },
+      {
+        "id": "3.1.4[b]",
+        "text": "responsibilities for duties that require separation are assigned to separate individuals."
+      },
+      {
+        "id": "3.1.4[c]",
+        "text": "access privileges that enable individuals to exercise the duties that require separation are granted to separate individuals."
+      }
+    ],
+    "3.1.5": [
+      {
+        "id": "3.1.5[a]",
+        "text": "privileged accounts are identified."
+      },
+      {
+        "id": "3.1.5[b]",
+        "text": "access to privileged accounts is authorized in accordance with the principle of least privilege."
+      },
+      {
+        "id": "3.1.5[c]",
+        "text": "security functions are identified."
+      },
+      {
+        "id": "3.1.5[d]",
+        "text": "access to security functions is authorized in accordance with the principle of least privilege."
+      }
+    ],
+    "3.1.6": [
+      {
+        "id": "3.1.6[a]",
+        "text": "nonsecurity functions are identified."
+      },
+      {
+        "id": "3.1.6[b]",
+        "text": "users are required to use non-privileged accounts or roles when accessing nonsecurity functions."
+      }
+    ],
+    "3.1.7": [
+      {
+        "id": "3.1.7[a]",
+        "text": "privileged functions are defined."
+      },
+      {
+        "id": "3.1.7[b]",
+        "text": "non-privileged users are defined."
+      },
+      {
+        "id": "3.1.7[c]",
+        "text": "non-privileged users are prevented from executing privileged functions."
+      },
+      {
+        "id": "3.1.7[d]",
+        "text": "the execution of privileged functions is captured in audit logs."
+      }
+    ],
+    "3.1.8": [
+      {
+        "id": "3.1.8[a]",
+        "text": "the means of limiting unsuccessful logon attempts is defined."
+      },
+      {
+        "id": "3.1.8[b]",
+        "text": "the defined means of limiting unsuccessful logon attempts is implemented."
+      }
+    ],
+    "3.1.9": [
+      {
+        "id": "3.1.9[a]",
+        "text": "privacy and security notices required by CUI-specified rules are identified, consistent, and associated with the specific CUI category."
+      },
+      {
+        "id": "3.1.9[b]",
+        "text": "privacy and security notices are displayed."
+      }
+    ],
+    "3.10.1": [
+      {
+        "id": "3.10.1[a]",
+        "text": "authorized individuals allowed physical access are identified."
+      },
+      {
+        "id": "3.10.1[b]",
+        "text": "physical access to organizational systems is limited to authorized individuals."
+      },
+      {
+        "id": "3.10.1[c]",
+        "text": "physical access to equipment is limited to authorized individuals."
+      },
+      {
+        "id": "3.10.1[d]",
+        "text": "physical access to operating environments is limited to authorized individuals."
+      }
+    ],
+    "3.10.2": [
+      {
+        "id": "3.10.2[a]",
+        "text": "the physical facility where organizational systems reside is protected."
+      },
+      {
+        "id": "3.10.2[b]",
+        "text": "the support infrastructure for organizational systems is protected."
+      },
+      {
+        "id": "3.10.2[c]",
+        "text": "the physical facility where organizational systems reside is monitored."
+      },
+      {
+        "id": "3.10.2[d]",
+        "text": "the support infrastructure for organizational systems is monitored."
+      }
+    ],
+    "3.10.3": [
+      {
+        "id": "3.10.3[a]",
+        "text": "visitors are escorted."
+      },
+      {
+        "id": "3.10.3[b]",
+        "text": "visitor activity is monitored."
+      }
+    ],
+    "3.10.4": [
+      {
+        "id": "3.10.4[a]",
+        "text": "audit logs of physical access are maintained."
+      }
+    ],
+    "3.10.5": [
+      {
+        "id": "3.10.5[a]",
+        "text": "physical access devices are identified."
+      },
+      {
+        "id": "3.10.5[b]",
+        "text": "physical access devices are controlled."
+      },
+      {
+        "id": "3.10.5[c]",
+        "text": "physical access devices are managed."
+      }
+    ],
+    "3.10.6": [
+      {
+        "id": "3.10.6[a]",
+        "text": "safeguarding measures for CUI are defined for alternate work sites."
+      },
+      {
+        "id": "3.10.6[b]",
+        "text": "safeguarding measures for CUI are enforced for alternate work sites."
+      }
+    ],
+    "3.11.1": [
+      {
+        "id": "3.11.1[a]",
+        "text": "the frequency to assess risk to organizational operations, organizational assets, and individuals is defined."
+      },
+      {
+        "id": "3.11.1[b]",
+        "text": "risk to organizational operations, organizational assets, and individuals resulting from the operation of an organizational system that processes, stores, or transmits CUI is assessed with the defined frequency."
+      }
+    ],
+    "3.11.2": [
+      {
+        "id": "3.11.2[a]",
+        "text": "the frequency to scan for vulnerabilities in organizational systems and applications is defined."
+      },
+      {
+        "id": "3.11.2[b]",
+        "text": "vulnerability scans are performed on organizational systems with the defined frequency."
+      },
+      {
+        "id": "3.11.2[c]",
+        "text": "vulnerability scans are performed on applications with the defined frequency."
+      },
+      {
+        "id": "3.11.2[d]",
+        "text": "vulnerability scans are performed on organizational systems when new vulnerabilities are identified."
+      },
+      {
+        "id": "3.11.2[e]",
+        "text": "vulnerability scans are performed on applications when new vulnerabilities are identified."
+      }
+    ],
+    "3.11.3": [
+      {
+        "id": "3.11.3[a]",
+        "text": "vulnerabilities are identified."
+      },
+      {
+        "id": "3.11.3[b]",
+        "text": "vulnerabilities are remediated in accordance with risk assessments."
+      }
+    ],
+    "3.12.1": [
+      {
+        "id": "3.12.1[a]",
+        "text": "the frequency of security control assessments is defined."
+      },
+      {
+        "id": "3.12.1[b]",
+        "text": "security controls are assessed with the defined frequency to determine if the controls are effective in their application."
+      }
+    ],
+    "3.12.2": [
+      {
+        "id": "3.12.2[a]",
+        "text": "deficiencies and vulnerabilities to be addressed by the plan of action are identified."
+      },
+      {
+        "id": "3.12.2[b]",
+        "text": "a plan of action is developed to correct identified deficiencies and reduce or eliminate identified vulnerabilities."
+      },
+      {
+        "id": "3.12.2[c]",
+        "text": "the plan of action is implemented to correct identified deficiencies and reduce or eliminate identified vulnerabilities."
+      }
+    ],
+    "3.12.3": [
+      {
+        "id": "3.12.3[a]",
+        "text": "security controls are monitored on an ongoing basis to ensure the continued effectiveness of those controls."
+      }
+    ],
+    "3.12.4": [
+      {
+        "id": "3.12.4[a]",
+        "text": "a system security plan is developed."
+      },
+      {
+        "id": "3.12.4[b]",
+        "text": "the system boundary is described and documented in the system security plan."
+      },
+      {
+        "id": "3.12.4[c]",
+        "text": "the system environment of operation is described and documented in the system security plan."
+      },
+      {
+        "id": "3.12.4[d]",
+        "text": "the security requirements identified and approved by the designated authority as non-applicable are identified."
+      },
+      {
+        "id": "3.12.4[e]",
+        "text": "the method of security requirement implementation is described and documented in the system security plan."
+      },
+      {
+        "id": "3.12.4[f]",
+        "text": "the relationship with or connection to other systems is described and documented in the system security plan."
+      },
+      {
+        "id": "3.12.4[g]",
+        "text": "the frequency to update the system security plan is defined."
+      },
+      {
+        "id": "3.12.4[h]",
+        "text": "system security plan is updated with the defined frequency."
+      }
+    ],
+    "3.13.1": [
+      {
+        "id": "3.13.1[a]",
+        "text": "the external system boundary is defined."
+      },
+      {
+        "id": "3.13.1[b]",
+        "text": "key internal system boundaries are defined."
+      },
+      {
+        "id": "3.13.1[c]",
+        "text": "communications are monitored at the external system boundary."
+      },
+      {
+        "id": "3.13.1[d]",
+        "text": "communications are monitored at key internal boundaries."
+      },
+      {
+        "id": "3.13.1[e]",
+        "text": "communications are controlled at the external system boundary."
+      },
+      {
+        "id": "3.13.1[f]",
+        "text": "communications are controlled at key internal boundaries."
+      },
+      {
+        "id": "3.13.1[g]",
+        "text": "communications are protected at the external system boundary."
+      },
+      {
+        "id": "3.13.1[h]",
+        "text": "communications are protected at key internal boundaries."
+      }
+    ],
+    "3.13.10": [
+      {
+        "id": "3.13.10[a]",
+        "text": "cryptographic keys are established whenever cryptography is employed."
+      },
+      {
+        "id": "3.13.10[b]",
+        "text": "cryptographic keys are managed whenever cryptography is employed."
+      }
+    ],
+    "3.13.11": [
+      {
+        "id": "3.13.11[a]",
+        "text": "FIPS-validated cryptography is employed to protect the confidentiality of CUI."
+      }
+    ],
+    "3.13.12": [
+      {
+        "id": "3.13.12[a]",
+        "text": "collaborative computing devices are identified."
+      },
+      {
+        "id": "3.13.12[b]",
+        "text": "collaborative computing devices provide indication to users of devices in use."
+      },
+      {
+        "id": "3.13.12[c]",
+        "text": "remote activation of collaborative computing devices is prohibited."
+      }
+    ],
+    "3.13.13": [
+      {
+        "id": "3.13.13[a]",
+        "text": "use of mobile code is controlled."
+      },
+      {
+        "id": "3.13.13[b]",
+        "text": "use of mobile code is monitored."
+      }
+    ],
+    "3.13.14": [
+      {
+        "id": "3.13.14[a]",
+        "text": "use of Voice over Internet Protocol (VoIP) technologies is controlled."
+      },
+      {
+        "id": "3.13.14[b]",
+        "text": "use of Voice over Internet Protocol (VoIP) technologies is monitored."
+      }
+    ],
+    "3.13.15": [
+      {
+        "id": "3.13.15[a]",
+        "text": "the authenticity of communications sessions is protected."
+      }
+    ],
+    "3.13.16": [
+      {
+        "id": "3.13.16[a]",
+        "text": "the confidentiality of CUI at rest is protected."
+      }
+    ],
+    "3.13.2": [
+      {
+        "id": "3.13.2[a]",
+        "text": "architectural designs that promote effective information security are identified."
+      },
+      {
+        "id": "3.13.2[b]",
+        "text": "software development techniques that promote effective information security are identified."
+      },
+      {
+        "id": "3.13.2[c]",
+        "text": "systems engineering principles that promote effective information security are identified."
+      },
+      {
+        "id": "3.13.2[d]",
+        "text": "identified architectural designs that promote effective information security are employed."
+      },
+      {
+        "id": "3.13.2[e]",
+        "text": "identified software development techniques that promote effective information security are employed."
+      },
+      {
+        "id": "3.13.2[f]",
+        "text": "identified systems engineering principles that promote effective information security are employed."
+      }
+    ],
+    "3.13.3": [
+      {
+        "id": "3.13.3[a]",
+        "text": "user functionality is identified."
+      },
+      {
+        "id": "3.13.3[b]",
+        "text": "system management functionality is identified."
+      },
+      {
+        "id": "3.13.3[c]",
+        "text": "user functionality is separated from system management functionality."
+      }
+    ],
+    "3.13.4": [
+      {
+        "id": "3.13.4[a]",
+        "text": "unauthorized and unintended information transfer via shared system resources is prevented."
+      }
+    ],
+    "3.13.5": [
+      {
+        "id": "3.13.5[a]",
+        "text": "publicly accessible system components are identified."
+      },
+      {
+        "id": "3.13.5[b]",
+        "text": "subnetworks for publicly accessible system components are physically or logically separated from internal networks."
+      }
+    ],
+    "3.13.6": [
+      {
+        "id": "3.13.6[a]",
+        "text": "network communications traffic is denied by default."
+      },
+      {
+        "id": "3.13.6[b]",
+        "text": "network communications traffic is allowed by exception."
+      }
+    ],
+    "3.13.7": [
+      {
+        "id": "3.13.7[a]",
+        "text": "remote devices are prevented from simultaneously establishing non-remote connections with the system and communicating via some other connection to resources in external networks (i.e., split tunneling)."
+      }
+    ],
+    "3.13.8": [
+      {
+        "id": "3.13.8[a]",
+        "text": "cryptographic mechanisms intended to prevent unauthorized disclosure of CUI are identified."
+      },
+      {
+        "id": "3.13.8[b]",
+        "text": "alternative physical safeguards intended to prevent unauthorized disclosure of CUI are identified."
+      },
+      {
+        "id": "3.13.8[c]",
+        "text": "either cryptographic mechanisms or alternative physical safeguards are implemented to prevent unauthorized disclosure of CUI during transmission."
+      }
+    ],
+    "3.13.9": [
+      {
+        "id": "3.13.9[a]",
+        "text": "a period of inactivity to terminate network connections associated with communications sessions is defined."
+      },
+      {
+        "id": "3.13.9[b]",
+        "text": "network connections associated with communications sessions are terminated at the end of the sessions."
+      },
+      {
+        "id": "3.13.9[c]",
+        "text": "network connections associated with communications sessions are terminated after the defined period of inactivity."
+      }
+    ],
+    "3.14.1": [
+      {
+        "id": "3.14.1[a]",
+        "text": "the time within which to identify system flaws is specified."
+      },
+      {
+        "id": "3.14.1[b]",
+        "text": "system flaws are identified within the specified time frame."
+      },
+      {
+        "id": "3.14.1[c]",
+        "text": "the time within which to report system flaws is specified."
+      },
+      {
+        "id": "3.14.1[d]",
+        "text": "system flaws are reported within the specified time frame."
+      },
+      {
+        "id": "3.14.1[e]",
+        "text": "the time within which to correct system flaws is specified."
+      },
+      {
+        "id": "3.14.1[f]",
+        "text": "system flaws are corrected within the specified time frame."
+      }
+    ],
+    "3.14.2": [
+      {
+        "id": "3.14.2[a]",
+        "text": "designated locations for malicious code protection are identified."
+      },
+      {
+        "id": "3.14.2[b]",
+        "text": "protection from malicious code at designated locations is provided."
+      }
+    ],
+    "3.14.3": [
+      {
+        "id": "3.14.3[a]",
+        "text": "response actions to system security alerts and advisories are identified."
+      },
+      {
+        "id": "3.14.3[b]",
+        "text": "system security alerts and advisories are monitored."
+      },
+      {
+        "id": "3.14.3[c]",
+        "text": "actions in response to system security alerts and advisories are taken."
+      }
+    ],
+    "3.14.4": [
+      {
+        "id": "3.14.4[a]",
+        "text": "malicious code protection mechanisms are updated when new releases are available."
+      }
+    ],
+    "3.14.5": [
+      {
+        "id": "3.14.5[a]",
+        "text": "the frequency for malicious code scans is defined."
+      },
+      {
+        "id": "3.14.5[b]",
+        "text": "malicious code scans are performed with the defined frequency."
+      },
+      {
+        "id": "3.14.5[c]",
+        "text": "real-time malicious code scans of files from external sources as files are downloaded, opened, or executed are performed."
+      }
+    ],
+    "3.14.6": [
+      {
+        "id": "3.14.6[a]",
+        "text": "the system is monitored to detect attacks and indicators of potential attacks."
+      },
+      {
+        "id": "3.14.6[b]",
+        "text": "inbound communications traffic is monitored to detect attacks and indicators of potential attacks."
+      },
+      {
+        "id": "3.14.6[c]",
+        "text": "outbound communications traffic is monitored to detect attacks and indicators of potential attacks."
+      }
+    ],
+    "3.14.7": [
+      {
+        "id": "3.14.7[a]",
+        "text": "authorized use of the system is defined."
+      },
+      {
+        "id": "3.14.7[b]",
+        "text": "unauthorized use of the system is identified."
+      }
+    ],
+    "3.2.1": [
+      {
+        "id": "3.2.1[a]",
+        "text": "security risks associated with organizational activities involving CUI are identified."
+      },
+      {
+        "id": "3.2.1[b]",
+        "text": "policies, standards, and procedures related to the security of the system are identified."
+      },
+      {
+        "id": "3.2.1[c]",
+        "text": "managers, systems administrators, and users of the system are made aware of the security risks associated with their activities."
+      },
+      {
+        "id": "3.2.1[d]",
+        "text": "managers, systems administrators, and users of the system are made aware of the applicable policies, standards, and procedures related to the security of the system."
+      }
+    ],
+    "3.2.2": [
+      {
+        "id": "3.2.2[a]",
+        "text": "information security-related duties, roles, and responsibilities are defined."
+      },
+      {
+        "id": "3.2.2[b]",
+        "text": "information security-related duties, roles, and responsibilities are assigned to designated personnel."
+      },
+      {
+        "id": "3.2.2[c]",
+        "text": "personnel are adequately trained to carry out their assigned information security-related duties, roles, and responsibilities."
+      }
+    ],
+    "3.2.3": [
+      {
+        "id": "3.2.3[a]",
+        "text": "potential indicators associated with insider threats are identified."
+      },
+      {
+        "id": "3.2.3[b]",
+        "text": "security awareness training on recognizing and reporting potential indicators of insider threat is provided to managers and employees."
+      }
+    ],
+    "3.3.1": [
+      {
+        "id": "3.3.1[a]",
+        "text": "audit logs needed (i.e., event types to be logged) to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity are specified."
+      },
+      {
+        "id": "3.3.1[b]",
+        "text": "the content of audit records needed to support monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity is defined."
+      },
+      {
+        "id": "3.3.1[c]",
+        "text": "audit records are created (generated)."
+      },
+      {
+        "id": "3.3.1[d]",
+        "text": "audit records, once created, contain the defined content."
+      },
+      {
+        "id": "3.3.1[e]",
+        "text": "retention requirements for audit records are defined."
+      },
+      {
+        "id": "3.3.1[f]",
+        "text": "audit records are retained as defined."
+      }
+    ],
+    "3.3.2": [
+      {
+        "id": "3.3.2[a]",
+        "text": "the content of the audit records needed to support the ability to uniquely trace users to their actions is defined."
+      },
+      {
+        "id": "3.3.2[b]",
+        "text": "audit records, once created, contain the defined content."
+      }
+    ],
+    "3.3.3": [
+      {
+        "id": "3.3.3[a]",
+        "text": "a process for determining when to review logged events is defined."
+      },
+      {
+        "id": "3.3.3[b]",
+        "text": "event types being logged are reviewed in accordance with the defined review process."
+      },
+      {
+        "id": "3.3.3[c]",
+        "text": "event types being logged are updated based on the review."
+      }
+    ],
+    "3.3.4": [
+      {
+        "id": "3.3.4[a]",
+        "text": "personnel or roles to be alerted in the event of an audit logging process failure are identified."
+      },
+      {
+        "id": "3.3.4[b]",
+        "text": "types of audit logging process failures for which alert will be generated are defined."
+      },
+      {
+        "id": "3.3.4[c]",
+        "text": "identified personnel or roles are alerted in the event of an audit logging process failure."
+      }
+    ],
+    "3.3.5": [
+      {
+        "id": "3.3.5[a]",
+        "text": "audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity are defined."
+      },
+      {
+        "id": "3.3.5[b]",
+        "text": "defined audit record review, analysis, and reporting processes are correlated."
+      }
+    ],
+    "3.3.6": [
+      {
+        "id": "3.3.6[a]",
+        "text": "an audit record reduction capability that supports on-demand analysis is provided."
+      },
+      {
+        "id": "3.3.6[b]",
+        "text": "a report generation capability that supports on-demand reporting is provided."
+      }
+    ],
+    "3.3.7": [
+      {
+        "id": "3.3.7[a]",
+        "text": "internal system clocks are used to generate time stamps for audit records."
+      },
+      {
+        "id": "3.3.7[b]",
+        "text": "an authoritative source with which to compare and synchronize internal system clocks is specified."
+      },
+      {
+        "id": "3.3.7[c]",
+        "text": "internal system clocks used to generate time stamps for audit records are compared to and synchronized with the specified authoritative time source."
+      }
+    ],
+    "3.3.8": [
+      {
+        "id": "3.3.8[a]",
+        "text": "audit information is protected from unauthorized access."
+      },
+      {
+        "id": "3.3.8[b]",
+        "text": "audit information is protected from unauthorized modification."
+      },
+      {
+        "id": "3.3.8[c]",
+        "text": "audit information is protected from unauthorized deletion."
+      },
+      {
+        "id": "3.3.8[d]",
+        "text": "audit logging tools are protected from unauthorized access."
+      },
+      {
+        "id": "3.3.8[e]",
+        "text": "audit logging tools are protected from unauthorized modification."
+      },
+      {
+        "id": "3.3.8[f]",
+        "text": "audit logging tools are protected from unauthorized deletion."
+      }
+    ],
+    "3.3.9": [
+      {
+        "id": "3.3.9[a]",
+        "text": "a subset of privileged users granted access to manage audit logging functionality is defined."
+      },
+      {
+        "id": "3.3.9[b]",
+        "text": "management of audit logging functionality is limited to the defined subset of privileged users."
+      }
+    ],
+    "3.4.1": [
+      {
+        "id": "3.4.1[a]",
+        "text": "a baseline configuration is established."
+      },
+      {
+        "id": "3.4.1[b]",
+        "text": "the baseline configuration includes hardware, software, firmware, and documentation."
+      },
+      {
+        "id": "3.4.1[c]",
+        "text": "the baseline configuration is maintained (reviewed and updated) throughout the system development life cycle."
+      },
+      {
+        "id": "3.4.1[d]",
+        "text": "a system inventory is established."
+      },
+      {
+        "id": "3.4.1[e]",
+        "text": "the system inventory includes hardware, software, firmware, and documentation."
+      },
+      {
+        "id": "3.4.1[f]",
+        "text": "the inventory is maintained (reviewed and updated) throughout the system development life cycle."
+      }
+    ],
+    "3.4.2": [
+      {
+        "id": "3.4.2[a]",
+        "text": "security configuration settings for information technology products employed in the system are established and included in the baseline configuration."
+      },
+      {
+        "id": "3.4.2[b]",
+        "text": "security configuration settings for information technology products employed in the system are enforced."
+      }
+    ],
+    "3.4.3": [
+      {
+        "id": "3.4.3[a]",
+        "text": "changes to the system are tracked."
+      },
+      {
+        "id": "3.4.3[b]",
+        "text": "changes to the system are reviewed."
+      },
+      {
+        "id": "3.4.3[c]",
+        "text": "changes to the system are approved or disapproved."
+      },
+      {
+        "id": "3.4.3[d]",
+        "text": "changes to the system are logged."
+      }
+    ],
+    "3.4.4": [
+      {
+        "id": "3.4.4[a]",
+        "text": "the security impact of changes to the system is analyzed prior to implementation."
+      }
+    ],
+    "3.4.5": [
+      {
+        "id": "3.4.5[a]",
+        "text": "physical access restrictions associated with changes to the system are defined."
+      },
+      {
+        "id": "3.4.5[b]",
+        "text": "physical access restrictions associated with changes to the system are documented."
+      },
+      {
+        "id": "3.4.5[c]",
+        "text": "physical access restrictions associated with changes to the system are approved."
+      },
+      {
+        "id": "3.4.5[d]",
+        "text": "physical access restrictions associated with changes to the system are enforced."
+      },
+      {
+        "id": "3.4.5[e]",
+        "text": "logical access restrictions associated with changes to the system are defined."
+      },
+      {
+        "id": "3.4.5[f]",
+        "text": "logical access restrictions associated with changes to the system are documented."
+      },
+      {
+        "id": "3.4.5[g]",
+        "text": "logical access restrictions associated with changes to the system are approved."
+      },
+      {
+        "id": "3.4.5[h]",
+        "text": "logical access restrictions associated with changes to the system are enforced."
+      }
+    ],
+    "3.4.6": [
+      {
+        "id": "3.4.6[a]",
+        "text": "essential system capabilities are defined based on the principle of least functionality."
+      },
+      {
+        "id": "3.4.6[b]",
+        "text": "the system is configured to provide only the defined essential capabilities."
+      }
+    ],
+    "3.4.7": [
+      {
+        "id": "3.4.7[a]",
+        "text": "essential programs are defined."
+      },
+      {
+        "id": "3.4.7[b]",
+        "text": "the use of nonessential programs is defined."
+      },
+      {
+        "id": "3.4.7[c]",
+        "text": "the use of nonessential programs is restricted, disabled, or prevented as defined."
+      },
+      {
+        "id": "3.4.7[d]",
+        "text": "essential functions are defined."
+      },
+      {
+        "id": "3.4.7[e]",
+        "text": "the use of nonessential functions is defined."
+      },
+      {
+        "id": "3.4.7[f]",
+        "text": "the use of nonessential functions is restricted, disabled, or prevented as defined."
+      },
+      {
+        "id": "3.4.7[g]",
+        "text": "essential ports are defined."
+      },
+      {
+        "id": "3.4.7[h]",
+        "text": "the use of nonessential ports is defined."
+      },
+      {
+        "id": "3.4.7[i]",
+        "text": "the use of nonessential ports is restricted, disabled, or prevented as defined."
+      },
+      {
+        "id": "3.4.7[j]",
+        "text": "essential protocols are defined."
+      },
+      {
+        "id": "3.4.7[k]",
+        "text": "the use of nonessential protocols is defined."
+      },
+      {
+        "id": "3.4.7[l]",
+        "text": "the use of nonessential protocols is restricted, disabled, or prevented as defined."
+      },
+      {
+        "id": "3.4.7[m]",
+        "text": "essential services are defined."
+      },
+      {
+        "id": "3.4.7[n]",
+        "text": "the use of nonessential services is defined."
+      },
+      {
+        "id": "3.4.7[o]",
+        "text": "the use of nonessential services is restricted, disabled, or prevented as defined."
+      }
+    ],
+    "3.4.8": [
+      {
+        "id": "3.4.8[a]",
+        "text": "a policy specifying whether whitelisting or blacklisting is to be implemented is specified."
+      },
+      {
+        "id": "3.4.8[b]",
+        "text": "the software allowed to execute under whitelisting or denied use under blacklisting is specified."
+      },
+      {
+        "id": "3.4.8[c]",
+        "text": "whitelisting to allow the execution of authorized software or blacklisting to prevent the use of unauthorized software is implemented as specified."
+      }
+    ],
+    "3.4.9": [
+      {
+        "id": "3.4.9[a]",
+        "text": "a policy for controlling the installation of software by users is established."
+      },
+      {
+        "id": "3.4.9[b]",
+        "text": "installation of software by users is controlled based on the established policy."
+      },
+      {
+        "id": "3.4.9[c]",
+        "text": "installation of software by users is monitored."
+      }
+    ],
+    "3.5.1": [
+      {
+        "id": "3.5.1[a]",
+        "text": "system users are identified."
+      },
+      {
+        "id": "3.5.1[b]",
+        "text": "processes acting on behalf of users are identified."
+      },
+      {
+        "id": "3.5.1[c]",
+        "text": "devices accessing the system are identified."
+      }
+    ],
+    "3.5.10": [
+      {
+        "id": "3.5.10[a]",
+        "text": "passwords are cryptographically protected in storage."
+      },
+      {
+        "id": "3.5.10[b]",
+        "text": "passwords are cryptographically protected in transit."
+      }
+    ],
+    "3.5.11": [
+      {
+        "id": "3.5.11[a]",
+        "text": "authentication information is obscured during the authentication process."
+      }
+    ],
+    "3.5.2": [
+      {
+        "id": "3.5.2[a]",
+        "text": "the identity of each user is authenticated or verified as a prerequisite to system access."
+      },
+      {
+        "id": "3.5.2[b]",
+        "text": "the identity of each process acting on behalf of a user is authenticated or verified as a prerequisite to system access."
+      },
+      {
+        "id": "3.5.2[c]",
+        "text": "the identity of each device accessing or connecting to the system is authenticated or verified as a prerequisite to system access."
+      }
+    ],
+    "3.5.3": [
+      {
+        "id": "3.5.3[a]",
+        "text": "privileged accounts are identified."
+      },
+      {
+        "id": "3.5.3[b]",
+        "text": "multifactor authentication is implemented for local access to privileged accounts."
+      },
+      {
+        "id": "3.5.3[c]",
+        "text": "multifactor authentication is implemented for network access to privileged accounts."
+      },
+      {
+        "id": "3.5.3[d]",
+        "text": "multifactor authentication is implemented for network access to non-privileged accounts."
+      }
+    ],
+    "3.5.4": [
+      {
+        "id": "3.5.4[a]",
+        "text": "replay-resistant authentication mechanisms are implemented for network account access to privileged and non-privileged accounts."
+      }
+    ],
+    "3.5.5": [
+      {
+        "id": "3.5.5[a]",
+        "text": "a period within which identifiers cannot be reused is defined."
+      },
+      {
+        "id": "3.5.5[b]",
+        "text": "reuse of identifiers is prevented within the defined period."
+      }
+    ],
+    "3.5.6": [
+      {
+        "id": "3.5.6[a]",
+        "text": "a period of inactivity after which an identifier is disabled is defined."
+      },
+      {
+        "id": "3.5.6[b]",
+        "text": "identifiers are disabled after the defined period of inactivity."
+      }
+    ],
+    "3.5.7": [
+      {
+        "id": "3.5.7[a]",
+        "text": "password complexity requirements are defined."
+      },
+      {
+        "id": "3.5.7[b]",
+        "text": "password change of character requirements are defined."
+      },
+      {
+        "id": "3.5.7[c]",
+        "text": "minimum password complexity requirements as defined are enforced when new passwords are created."
+      },
+      {
+        "id": "3.5.7[d]",
+        "text": "minimum password change of character requirements as defined are enforced when new passwords are created."
+      }
+    ],
+    "3.5.8": [
+      {
+        "id": "3.5.8[a]",
+        "text": "the number of generations during which a password cannot be reused is specified."
+      },
+      {
+        "id": "3.5.8[b]",
+        "text": "reuse of passwords is prohibited during the specified number of generations."
+      }
+    ],
+    "3.5.9": [
+      {
+        "id": "3.5.9[a]",
+        "text": "an immediate change to a permanent password is required when a temporary password is used for system logon."
+      }
+    ],
+    "3.6.1": [
+      {
+        "id": "3.6.1[a]",
+        "text": "an operational incident-handling capability is established."
+      },
+      {
+        "id": "3.6.1[b]",
+        "text": "the operational incident-handling capability includes preparation."
+      },
+      {
+        "id": "3.6.1[c]",
+        "text": "the operational incident-handling capability includes detection."
+      },
+      {
+        "id": "3.6.1[d]",
+        "text": "the operational incident-handling capability includes analysis."
+      },
+      {
+        "id": "3.6.1[e]",
+        "text": "the operational incident-handling capability includes containment."
+      },
+      {
+        "id": "3.6.1[f]",
+        "text": "the operational incident-handling capability includes recovery."
+      },
+      {
+        "id": "3.6.1[g]",
+        "text": "the operational incident-handling capability includes user response activities."
+      }
+    ],
+    "3.6.2": [
+      {
+        "id": "3.6.2[a]",
+        "text": "incidents are tracked."
+      },
+      {
+        "id": "3.6.2[b]",
+        "text": "incidents are documented."
+      },
+      {
+        "id": "3.6.2[c]",
+        "text": "authorities to whom incidents are to be reported are identified."
+      },
+      {
+        "id": "3.6.2[d]",
+        "text": "organizational officials to whom incidents are to be reported are identified."
+      },
+      {
+        "id": "3.6.2[e]",
+        "text": "identified authorities are notified of incidents."
+      },
+      {
+        "id": "3.6.2[f]",
+        "text": "identified organizational officials are notified of incidents."
+      }
+    ],
+    "3.6.3": [
+      {
+        "id": "3.6.3[a]",
+        "text": "the incident response capability is tested."
+      }
+    ],
+    "3.7.1": [
+      {
+        "id": "3.7.1[a]",
+        "text": "system maintenance is performed."
+      }
+    ],
+    "3.7.2": [
+      {
+        "id": "3.7.2[a]",
+        "text": "tools used to conduct system maintenance are controlled."
+      },
+      {
+        "id": "3.7.2[b]",
+        "text": "techniques used to conduct system maintenance are controlled."
+      },
+      {
+        "id": "3.7.2[c]",
+        "text": "mechanisms used to conduct system maintenance are controlled."
+      },
+      {
+        "id": "3.7.2[d]",
+        "text": "personnel used to conduct system maintenance are controlled."
+      }
+    ],
+    "3.7.3": [
+      {
+        "id": "3.7.3[a]",
+        "text": "equipment to be removed from organizational spaces for off-site maintenance is sanitized of any CUI."
+      }
+    ],
+    "3.7.4": [
+      {
+        "id": "3.7.4[a]",
+        "text": "media containing diagnostic and test programs are checked for malicious code before being used in organizational systems that process, store, or transmit CUI."
+      }
+    ],
+    "3.7.5": [
+      {
+        "id": "3.7.5[a]",
+        "text": "multifactor authentication is used to establish nonlocal maintenance sessions via external network connections."
+      },
+      {
+        "id": "3.7.5[b]",
+        "text": "nonlocal maintenance sessions established via external network connections are terminated when nonlocal maintenance is complete."
+      }
+    ],
+    "3.7.6": [
+      {
+        "id": "3.7.6[a]",
+        "text": "maintenance personnel without required access authorization are supervised during maintenance activities."
+      }
+    ],
+    "3.8.1": [
+      {
+        "id": "3.8.1[a]",
+        "text": "paper media containing CUI is physically controlled."
+      },
+      {
+        "id": "3.8.1[b]",
+        "text": "digital media containing CUI is physically controlled."
+      },
+      {
+        "id": "3.8.1[c]",
+        "text": "paper media containing CUI is securely stored."
+      },
+      {
+        "id": "3.8.1[d]",
+        "text": "digital media containing CUI is securely stored."
+      }
+    ],
+    "3.8.2": [
+      {
+        "id": "3.8.2[a]",
+        "text": "access to CUI on system media is limited to authorized users."
+      }
+    ],
+    "3.8.3": [
+      {
+        "id": "3.8.3[a]",
+        "text": "system media containing CUI is sanitized or destroyed before disposal."
+      },
+      {
+        "id": "3.8.3[b]",
+        "text": "system media containing CUI is sanitized before it is released for reuse."
+      }
+    ],
+    "3.8.4": [
+      {
+        "id": "3.8.4[a]",
+        "text": "media containing CUI is marked with applicable CUI markings."
+      },
+      {
+        "id": "3.8.4[b]",
+        "text": "media containing CUI is marked with distribution limitations."
+      }
+    ],
+    "3.8.5": [
+      {
+        "id": "3.8.5[a]",
+        "text": "access to media containing CUI is controlled."
+      },
+      {
+        "id": "3.8.5[b]",
+        "text": "accountability for media containing CUI is maintained during transport outside of controlled areas."
+      }
+    ],
+    "3.8.6": [
+      {
+        "id": "3.8.6[a]",
+        "text": "the confidentiality of CUI stored on digital media is protected during transport using cryptographic mechanisms or alternative physical safeguards."
+      }
+    ],
+    "3.8.7": [
+      {
+        "id": "3.8.7[a]",
+        "text": "the use of removable media on system components is controlled."
+      }
+    ],
+    "3.8.8": [
+      {
+        "id": "3.8.8[a]",
+        "text": "the use of portable storage devices is prohibited when such devices have no identifiable owner."
+      }
+    ],
+    "3.8.9": [
+      {
+        "id": "3.8.9[a]",
+        "text": "the confidentiality of backup CUI is protected at storage locations."
+      }
+    ],
+    "3.9.1": [
+      {
+        "id": "3.9.1[a]",
+        "text": "individuals are screened prior to authorizing access to organizational systems containing CUI."
+      }
+    ],
+    "3.9.2": [
+      {
+        "id": "3.9.2[a]",
+        "text": "a policy and/or process for terminating system access and any credentials coincident with personnel actions is established."
+      },
+      {
+        "id": "3.9.2[b]",
+        "text": "system access and credentials are terminated consistent with personnel actions such as termination or transfer."
+      },
+      {
+        "id": "3.9.2[c]",
+        "text": "the system is protected during and after personnel transfer actions."
+      }
+    ]
+  },
+  "source": "NIST SP 800-171A Rev 2 (June 2018) \u2014 parsed from official PDF"
+}

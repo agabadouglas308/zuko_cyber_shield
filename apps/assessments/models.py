@@ -158,3 +158,46 @@ class ScoreSnapshot(models.Model):
 
     class Meta:
         ordering = ["-recorded_at"]
+
+class ObjectiveResult(models.Model):
+    """One assessment objective within a control.
+
+    A control like 3.5.3 (MFA) has sub-objectives [a], [b], [c]. Each is
+    scored independently. The parent ControlResult's status is derived from
+    these — see apps/assessments/derivation.py.
+
+    objective_id is the NIST identifier, e.g. "3.5.3[a]".
+    """
+
+    class Result(models.TextChoices):
+        NOT_ASSESSED = "not_assessed", "Not Assessed"
+        SATISFIED = "satisfied", "Satisfied"
+        OTHER_THAN_SATISFIED = "other_than_satisfied", "Other Than Satisfied"
+        NOT_APPLICABLE = "na", "Not Applicable"
+
+    control_result = models.ForeignKey(
+        "ControlResult", on_delete=models.CASCADE, related_name="objective_results"
+    )
+    objective_id = models.CharField(max_length=32)   # e.g. "3.5.3[a]"
+    result = models.CharField(
+        max_length=20, choices=Result.choices, default=Result.NOT_ASSESSED
+    )
+    is_partial = models.BooleanField(
+        default=False,
+        help_text="Only meaningful for controls with a partial_rule. Indicates "
+                  "the objective is partially met (e.g. encryption present but "
+                  "not FIPS-validated).",
+    )
+    notes = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    updated_by = models.ForeignKey(
+        "auth.User", null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="+",
+    )
+
+    class Meta:
+        unique_together = [("control_result", "objective_id")]
+        ordering = ["objective_id"]
+
+    def __str__(self):
+        return f"{self.objective_id}: {self.get_result_display()}"

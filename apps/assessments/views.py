@@ -170,6 +170,11 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
         }
         return super().dispatch(request, *args, **kwargs)
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx["assessment"] = self.object.assessment
