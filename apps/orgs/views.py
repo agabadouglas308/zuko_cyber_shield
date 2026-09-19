@@ -1,8 +1,13 @@
+import logging
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.mail import send_mail
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.views.generic import ListView
 
@@ -10,6 +15,9 @@ from apps.assessments.models import Assessment
 from .forms import InvitationForm
 from .models import AuditLog, Invitation, Membership, Organization
 from .permissions import can_admin, can_edit, can_view
+
+
+logger = logging.getLogger(__name__)
 
 
 class OrgAdminRequiredMixin(LoginRequiredMixin):
@@ -67,12 +75,64 @@ def invite_create(request, slug):
             changes={"email": invitation.email, "role": invitation.role},
             request=request, organization=org,
         )
+
+        # Send the invite email. If this fails (SMTP down, bad credentials,
+        # or no provider configured), we still show the copy-link page as a
+        # fallback so the admin can send the URL through another channel.
+        accept_url = request.build_absolute_uri(
+            reverse("orgs:invite_accept", kwargs={"token": invitation.token})
+        )
+        email_sent = _send_invite_email(invitation, request.user, accept_url)
+
+        if email_sent:
+            messages.success(request, f"Invitation email sent to {invitation.email}.")
+        else:
+            messages.warning(
+                request,
+                f"Email delivery failed. Copy the link below and send it to "
+                f"{invitation.email} through another channel.",
+            )
+
         return redirect("orgs:invite_created", slug=slug, token=invitation.token)
 
     for field, errs in form.errors.items():
         for e in errs:
             messages.error(request, f"{field}: {e}")
     return redirect("orgs:members", slug=slug)
+
+
+def _send_invite_email(invitation, invited_by, accept_url):
+    """Send the invitation email. Returns True on success, False on failure.
+
+    Never raises — SMTP failures must not break invite creation.
+    """
+    try:
+        subject = render_to_string(
+            "orgs/invite_email_subject.txt",
+            {"organization": invitation.organization},
+        ).strip()
+        body = render_to_string(
+            "orgs/invite_email.txt",
+            {
+                "organization": invitation.organization,
+                "invitation": invitation,
+                "invited_by": invited_by,
+                "accept_url": accept_url,
+            },
+        )
+        send_mail(
+            subject=subject,
+            message=body,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[invitation.email],
+            fail_silently=False,
+        )
+        return True
+    except Exception as exc:
+        logger.warning(
+            "Invite email to %s failed: %s", invitation.email, exc,
+        )
+        return False
 
 
 @login_required

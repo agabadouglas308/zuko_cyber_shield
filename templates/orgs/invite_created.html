@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Invite link — {{ organization.name }}{% endblock %}
+{% block title %}Invite — {{ organization.name }}{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-2xl">
   <div class="mb-4 text-sm">
@@ -7,15 +7,20 @@
   </div>
 
   <div class="rounded-lg border border-slate-200 bg-white p-6">
-    <h1 class="text-lg font-semibold">Invite created</h1>
+    <h1 class="text-lg font-semibold">Invitation created</h1>
+
     <p class="mt-2 text-sm text-slate-600">
-      Share this link with <strong>{{ invitation.email }}</strong>. It expires on
-      {{ invitation.expires_at|date:"Y-m-d" }}.
+      An email has been sent to <strong>{{ invitation.email }}</strong>
+      with a link to join {{ organization.name }}.
     </p>
 
     <div class="mt-4">
-      <label class="text-xs font-medium uppercase tracking-wide text-slate-500">Invite link</label>
-      <div class="mt-1 flex items-center gap-2">
+      <label class="text-xs font-medium uppercase tracking-wide text-slate-500">Backup link</label>
+      <p class="mt-1 text-xs text-slate-500">
+        If the email doesn't arrive, copy this link and share it directly.
+        It expires on {{ invitation.expires_at|date:"F j, Y" }}.
+      </p>
+      <div class="mt-2 flex items-center gap-2">
         <input id="invite-url" type="text" readonly value="{{ accept_url }}"
                class="flex-1 rounded border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-mono"
                onclick="this.select()">
@@ -24,12 +29,9 @@
           Copy
         </button>
       </div>
-      <p class="mt-2 text-xs text-slate-500">
-        Email delivery is not yet configured. Copy this link and send it via your usual channel.
-      </p>
     </div>
 
-    <div class="mt-4 rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+    <div class="mt-4 rounded border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
       <strong>Role:</strong> {{ invitation.get_role_display }}.
       {% if invitation.role == 'admin' %}This person will have full control over the organization.
       {% elif invitation.role == 'assessor' %}This person can edit assessments and upload evidence.

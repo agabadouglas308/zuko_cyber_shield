@@ -1,0 +1,18 @@
+{% autoescape off %}Hello,
+
+{{ invited_by.get_full_name|default:invited_by.username }} has invited you to join
+{{ organization.name }} on Zuko Cyber-Shield as {{ invitation.get_role_display }}.
+
+Accept the invitation:
+
+{{ accept_url }}
+
+This link is valid until {{ invitation.expires_at|date:"F j, Y" }}.
+
+What is Zuko Cyber-Shield?
+It's a platform for assessing and documenting NIST SP 800-171 compliance —
+tracking controls, computing your SPRS score, and generating the SSP and POA&M
+documents that DFARS requires.
+
+If you weren't expecting this invitation, you can ignore this email.
+{% endautoescape %}
