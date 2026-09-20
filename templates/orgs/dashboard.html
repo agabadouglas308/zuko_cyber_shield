@@ -56,6 +56,14 @@
       <div class="mt-1 font-mono text-3xl font-semibold text-slate-800">{{ stats.snapshot_count }}</div>
       <div class="text-xs text-slate-500">recorded over time</div>
     </div>
+
+    <div class="rounded-lg border border-slate-200 bg-white p-4 {% if stats.drift_count %}border-red-300 bg-red-50{% endif %}">
+      <div class="text-xs uppercase tracking-wide text-slate-500">Drift detected</div>
+      <div class="mt-1 font-mono text-3xl font-semibold {% if stats.drift_count %}text-red-600{% else %}text-slate-400{% endif %}">
+        {{ stats.drift_count }}
+      </div>
+      <div class="text-xs text-slate-500">controls failing on live endpoints</div>
+    </div>
   </div>
 
   {# --- Chart --- #}

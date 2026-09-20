@@ -179,6 +179,14 @@ class ControlResultUpdateView(LoginRequiredMixin, UpdateView):
         ctx = super().get_context_data(**kwargs)
         ctx["assessment"] = self.object.assessment
         ctx["evidence_form"] = EvidenceForm()
+
+        # Drift detected against this control, if any
+        from apps.soc.models import ControlDrift
+        ctx["drifts"] = ControlDrift.objects.filter(
+            control_result=self.object,
+            state=ControlDrift.State.ACTIVE,
+        ).select_related("agent").order_by("wazuh_agent_id")
+
         return ctx
 
     def form_valid(self, form):

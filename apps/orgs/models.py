@@ -7,8 +7,40 @@ class Organization(models.Model):
     slug = models.SlugField(unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    # -- MSP hierarchy ----------------------------------------------------
+    is_msp = models.BooleanField(
+        default=False,
+        help_text="True if this organization manages other client organizations.",
+    )
+    managed_by = models.ForeignKey(
+        "self", null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="clients",
+        help_text="If set, this organization is a client managed by the referenced MSP.",
+    )
+    wazuh_group = models.CharField(
+        max_length=64, blank=True, db_index=True,
+        help_text="Wazuh agent group name for this organization. Routes agents and alerts.",
+    )
+
+    class Meta:
+        ordering = ["name"]
+
     def __str__(self):
         return self.name
+
+    @property
+    def is_client(self):
+        return self.managed_by is not None
+
+    def get_msp(self):
+        """Return the MSP that manages this org, or self if it is the MSP."""
+        return self.managed_by if self.managed_by else self
+
+    def all_client_orgs(self):
+        """If this is an MSP, return all its clients. Otherwise empty."""
+        if self.is_msp:
+            return Organization.objects.filter(managed_by=self)
+        return Organization.objects.none()
 
 
 class Membership(models.Model):

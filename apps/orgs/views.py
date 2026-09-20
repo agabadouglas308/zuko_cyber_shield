@@ -271,10 +271,17 @@ def dashboard(request, slug):
             "status": a.get_status_display(),
         })
 
+    # Drift count: active drifts across the latest assessment for this org
+    from apps.soc.models import ControlDrift
+    drift_count = ControlDrift.objects.filter(
+        organization=org, state=ControlDrift.State.ACTIVE,
+    ).count()
+
     stats = {
         "total_assessments": Assessment.objects.filter(organization=org).count(),
         "finalized": Assessment.objects.filter(organization=org, status="finalized").count(),
         "snapshot_count": len(series),
+        "drift_count": drift_count,
     }
     if series:
         stats["latest_score"] = series[-1]["score"]

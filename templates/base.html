@@ -17,6 +17,12 @@
       <div class="flex items-center gap-4 text-sm">
         {% if user.is_authenticated %}
           {% for m in user.memberships.all %}
+            {% if m.role == 'admin' and m.organization.is_msp %}
+              <a href="{% url 'orgs:msp_clients' msp_slug=m.organization.slug %}"
+                 class="text-slate-500 hover:text-slate-800">Clients</a>
+            {% endif %}
+          {% endfor %}
+          {% for m in user.memberships.all %}
             {% if forloop.first %}
               <a href="{% url 'orgs:dashboard' slug=m.organization.slug %}"
                  class="text-slate-500 hover:text-slate-800">Dashboard</a>

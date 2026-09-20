@@ -101,3 +101,15 @@ class WazuhClient:
 
     def rules(self, limit=200):
         return self.get("/rules", limit=limit)["data"]["affected_items"]
+
+    # -- Security Configuration Assessment (SCA) --------------------------
+
+    def sca_policies(self, agent_id):
+        """Return SCA policies for an agent."""
+        return self.get(f"/sca/{agent_id}")["data"]["affected_items"]
+
+    def sca_checks(self, agent_id, policy_id, limit=2000):
+        """Return the individual checks for one policy on one agent."""
+        return self.get(
+            f"/sca/{agent_id}/checks/{policy_id}", limit=limit,
+        )["data"]["affected_items"]

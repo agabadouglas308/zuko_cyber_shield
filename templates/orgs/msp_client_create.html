@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Add client — {{ msp.name }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-lg">
+  <div class="mb-4 text-sm">
+    <a href="{% url 'orgs:msp_clients' msp_slug=msp.slug %}" class="text-slate-500 hover:text-slate-900">← {{ msp.name }} clients</a>
+  </div>
+
+  <h1 class="mb-4 text-xl font-semibold">Add a client organization</h1>
+
+  <form method="post" class="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+    {% csrf_token %}
+    {% for field in form %}
+    <label class="block text-sm">
+      <span class="font-medium text-slate-700">{{ field.label }}</span>
+      {{ field }}
+      {% if field.help_text %}
+        <span class="mt-1 block text-xs text-slate-500">{{ field.help_text }}</span>
+      {% endif %}
+      {% for err in field.errors %}
+        <span class="mt-1 block text-xs text-red-600">{{ err }}</span>
+      {% endfor %}
+    </label>
+    {% endfor %}
+    <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
+      <a href="{% url 'orgs:msp_clients' msp_slug=msp.slug %}"
+         class="rounded border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50">Cancel</a>
+      <button class="rounded bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700">
+        Create client
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

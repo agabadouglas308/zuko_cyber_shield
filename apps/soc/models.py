@@ -200,3 +200,72 @@ class ResponseAction(models.Model):
 
     def __str__(self):
         return f"{self.get_action_type_display()} → {self.target} [{self.status}]"
+
+
+class ControlDrift(models.Model):
+    """A live finding: a control marked 'Met' is failing on real endpoints.
+
+    Produced by comparing Wazuh SCA findings to the assessor's recorded
+    position. Does NOT overwrite the ControlResult. Drift is a parallel
+    signal. When the failing check clears, the drift is marked resolved.
+    """
+
+    class State(models.TextChoices):
+        ACTIVE = "active", "Active"
+        ACKNOWLEDGED = "acknowledged", "Acknowledged"
+        RESOLVED = "resolved", "Resolved"
+
+    organization = models.ForeignKey(
+        "orgs.Organization", on_delete=models.CASCADE,
+        related_name="control_drifts",
+    )
+    control = models.ForeignKey(
+        "catalog.Control", on_delete=models.CASCADE,
+        related_name="drifts",
+    )
+    control_result = models.ForeignKey(
+        "assessments.ControlResult", null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="drifts",
+    )
+    agent = models.ForeignKey(
+        SocAgent, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="drifts",
+    )
+    wazuh_agent_id = models.CharField(max_length=16, db_index=True)
+
+    # Snapshot of what the assessor said when drift was first detected.
+    # Kept for the audit trail even if the ControlResult later changes.
+    recorded_status = models.CharField(max_length=16)
+
+    # The Wazuh SCA check that's failing
+    sca_policy_id = models.CharField(max_length=64)
+    sca_check_id = models.CharField(max_length=32)
+    sca_check_title = models.CharField(max_length=512)
+    sca_check_rationale = models.TextField(blank=True)
+    sca_check_remediation = models.TextField(blank=True)
+
+    # Lifecycle
+    state = models.CharField(
+        max_length=16, choices=State.choices,
+        default=State.ACTIVE, db_index=True,
+    )
+    first_detected_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField(auto_now=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    acknowledged_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="+",
+    )
+    acknowledged_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-last_seen_at"]
+        unique_together = [("control", "wazuh_agent_id", "sca_check_id")]
+        indexes = [
+            models.Index(fields=["organization", "state"]),
+            models.Index(fields=["control_result", "state"]),
+        ]
+
+    def __str__(self):
+        return f"{self.control.control_id} drift on {self.wazuh_agent_id} [{self.state}]"

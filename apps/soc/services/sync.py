@@ -56,14 +56,25 @@ def sync_agents(organization=None, triggered_by=None):
             "wazuh_group": _first_group(raw),
         }
 
+        # Route to the client org whose wazuh_group matches the agent's group.
+        # Fall back to the explicit organization argument if no match.
+        target_org = None
+        wazuh_group = defaults.get("wazuh_group") or ""
+        if wazuh_group:
+            from apps.orgs.models import Organization
+            target_org = Organization.objects.filter(wazuh_group=wazuh_group).first()
+
+        if target_org is None:
+            target_org = organization
+
+        if target_org is not None:
+            defaults["organization"] = target_org
+
         obj, created = SocAgent.objects.update_or_create(
             agent_id=agent_id, defaults=defaults,
         )
         if created:
             added += 1
-            if organization and not obj.organization:
-                obj.organization = organization
-                obj.save(update_fields=["organization"])
         else:
             updated += 1
 
