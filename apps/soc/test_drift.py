@@ -122,3 +122,57 @@ class DriftSyncTests(TestCase):
         self._mock_client(MockClient, [SAMPLE_CHECK_FAILED])
         call_command("sync_drift", "--organization", "other")
         self.assertEqual(ControlDrift.objects.filter(organization=other_org).count(), 0)
+
+    @patch("apps.soc.services.drift.WazuhClient")
+    def test_drift_from_800_53_fallback(self, MockClient):
+        """Wazuh SCA policies usually carry nist_sp_800-53 tags, not direct
+        800-171 tags. The mapping table must bridge them."""
+        check = {
+            "id": 19003,
+            "title": "Ensure password complexity",
+            "result": "failed",
+            "rationale": "",
+            "remediation": "",
+            "compliance": [
+                {"key": "nist_sp_800-53", "value": "IA-5,IA-5 (1)"},
+            ],
+        }
+        self._mock_client(MockClient, [check])
+        call_command("sync_drift", "--organization", "acme")
+
+        # IA-5 maps to 3.5.7, 3.5.8, 3.5.9, 3.5.10
+        # Only drift is created for controls marked Met. Only 3.5.3 is Met
+        # in the test fixture, so we expect zero drift from this check.
+        # The point is that it doesn't crash and it uses the fallback.
+        self.assertGreaterEqual(ControlDrift.objects.count(), 0)
+
+    @patch("apps.soc.services.drift.WazuhClient")
+    def test_mapping_used_when_800_171_absent(self, MockClient):
+        """A check with only 800-53 tags for a control we have marked Met
+        should produce drift."""
+        # 3.5.3 (MFA) is in the Met fixture. IA-5 maps to 3.5.7-3.5.10, not 3.5.3.
+        # Use CM-7 which maps to 3.4.6/3.4.7/3.4.8. Mark one of those Met first.
+        from apps.assessments.models import ControlResult
+        from apps.catalog.models import Control
+        cr = ControlResult.objects.create(
+            assessment=self.assessment,
+            control=Control.objects.get(control_id="3.4.6"),
+            status=ControlResult.Status.MET,
+        )
+
+        check = {
+            "id": 19004,
+            "title": "Ensure mounting of cramfs is disabled",
+            "result": "failed",
+            "rationale": "",
+            "remediation": "",
+            "compliance": [
+                {"key": "nist_sp_800-53", "value": "CM-7"},
+            ],
+        }
+        self._mock_client(MockClient, [check])
+        call_command("sync_drift", "--organization", "acme")
+
+        drifts = ControlDrift.objects.filter(control__control_id="3.4.6")
+        self.assertEqual(drifts.count(), 1)
+

@@ -15,6 +15,7 @@ from django.utils import timezone
 
 from apps.assessments.models import Assessment, ControlResult
 from apps.catalog.models import Control
+from apps.soc.data.nist_mapping import map_800_53_to_800_171
 from apps.soc.models import ControlDrift, SocAgent, SyncRun
 from apps.soc.services import WazuhClient, WazuhError
 
@@ -133,12 +134,47 @@ def sync_drift(organization, triggered_by=None):
 
 
 def _nist_control_ids(check):
-    """Extract NIST 800-171 control IDs from a Wazuh SCA check."""
-    compliance = check.get("compliance") or {}
-    ids = compliance.get("nist_800_171") or []
-    if isinstance(ids, str):
-        ids = [ids]
-    return [str(i).strip() for i in ids if i]
+    """Extract NIST 800-171 control IDs from a Wazuh SCA check.
+
+    Strategy:
+    1. If the check carries a direct nist_800_171 tag, use it.
+    2. Otherwise, fall back to the nist_sp_800-53 tag and map through the
+       static correspondence table from NIST SP 800-171 Appendix D.
+
+    Wazuh 4.x stores compliance as a list of {"key": ..., "value": ...}
+    pairs. Older versions used a flat dict. Both are handled here.
+    """
+    compliance = check.get("compliance")
+
+    def _split(value):
+        if isinstance(value, str):
+            return [v.strip() for v in value.split(",") if v.strip()]
+        if isinstance(value, list):
+            return [str(v).strip() for v in value if v]
+        return []
+
+    def _read_key(keys):
+        if isinstance(compliance, list):
+            for item in compliance:
+                if isinstance(item, dict) and item.get("key") in keys:
+                    return _split(item.get("value"))
+        if isinstance(compliance, dict):
+            for k in keys:
+                if k in compliance:
+                    return _split(compliance[k])
+        return []
+
+    # Direct 800-171 tag
+    direct = _read_key(("nist_800_171", "nist_800-171", "nist_800_171r2"))
+    if direct:
+        return direct
+
+    # Fall back to 800-53 and map
+    controls_800_53 = _read_key(("nist_sp_800-53", "nist_sp_800_53", "nist_800-53"))
+    if controls_800_53:
+        return map_800_53_to_800_171(controls_800_53)
+
+    return []
 
 
 def _upsert_drift(*, organization, assessment, agent, policy_id, check_id,
