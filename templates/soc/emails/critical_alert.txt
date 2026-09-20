@@ -1,0 +1,17 @@
+{% autoescape off %}Hello,
+
+Zuko Cyber-Shield detected {{ alert_count }} new high or critical-severity
+alert{{ alert_count|pluralize }} on endpoints monitored for {{ organization.name }}.
+
+{% for alert in alerts %}
+- [{{ alert.get_severity_display }}] {{ alert.rule_description }}
+  Agent: {{ alert.agent_name }} ({{ alert.wazuh_agent_id }})
+  Time: {{ alert.timestamp|date:"Y-m-d H:i:s" }}
+  Rule: {{ alert.rule_id }}{% if alert.mitre_ids %} · MITRE: {{ alert.mitre_ids|join:", " }}{% endif %}
+  View: {{ base_url }}{% url 'soc:alert_detail' pk=alert.pk %}
+
+{% endfor %}
+Open the dashboard: {{ base_url }}{% url 'soc:alerts' slug=organization.slug %}
+
+— Zuko Cyber-Shield
+{% endautoescape %}

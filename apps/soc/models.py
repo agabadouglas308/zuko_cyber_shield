@@ -114,6 +114,7 @@ class SocAlert(models.Model):
     triaged_at = models.DateTimeField(null=True, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
+    notified_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
     class Meta:
         ordering = ["-timestamp"]
@@ -258,6 +259,7 @@ class ControlDrift(models.Model):
         on_delete=models.SET_NULL, related_name="+",
     )
     acknowledged_at = models.DateTimeField(null=True, blank=True)
+    notified_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
     class Meta:
         ordering = ["-last_seen_at"]

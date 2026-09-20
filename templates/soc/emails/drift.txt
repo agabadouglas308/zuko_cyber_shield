@@ -1,0 +1,21 @@
+{% autoescape off %}Hello,
+
+Zuko Cyber-Shield detected new control drift for {{ organization.name }}.
+The following controls are marked "Met" in the assessment but are failing
+on live endpoints:
+
+{% for drift in drifts %}
+- Control {{ drift.control.control_id }} ({{ drift.control.title }})
+  Finding: {{ drift.sca_check_title }}
+  Agent: {{ drift.wazuh_agent_id }}
+  First seen: {{ drift.first_detected_at|date:"Y-m-d H:i:s" }}
+  View: {{ base_url }}{% url 'assessments:result_edit' pk=drift.control_result.pk %}
+
+{% endfor %}
+This means the recorded compliance position no longer matches reality.
+Remediate the finding or update the assessment.
+
+Dashboard: {{ base_url }}{% url 'orgs:dashboard' slug=organization.slug %}
+
+— Zuko Cyber-Shield
+{% endautoescape %}

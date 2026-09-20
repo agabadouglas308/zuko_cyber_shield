@@ -1,0 +1,1 @@
+[{{ organization.name }}] {{ alert_count }} critical alert{{ alert_count|pluralize }} on your monitored endpoints

@@ -220,3 +220,9 @@ WAZUH_USER = env("WAZUH_USER", default="wazuh")
 WAZUH_PASSWORD = env("WAZUH_PASSWORD", default="")
 WAZUH_VERIFY_SSL = env.bool("WAZUH_VERIFY_SSL", default=False)
 WAZUH_ALERTS_PATH = env("WAZUH_ALERTS_PATH", default="/var/ossec/logs/alerts/alerts.json")
+
+# ---------------------------------------------------------------------------
+# Site
+# ---------------------------------------------------------------------------
+# Public base URL used in outgoing email links. Change to your domain at deploy.
+SITE_BASE_URL = env("SITE_BASE_URL", default="http://127.0.0.1:8000")

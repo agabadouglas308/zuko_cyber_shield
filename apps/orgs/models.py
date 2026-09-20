@@ -22,6 +22,40 @@ class Organization(models.Model):
         help_text="Wazuh agent group name for this organization. Routes agents and alerts.",
     )
 
+    # Notification preferences
+    notify_critical_alerts = models.BooleanField(
+        default=True,
+        help_text="Send email when a critical or high-severity alert is ingested.",
+    )
+    notify_drift = models.BooleanField(
+        default=True,
+        help_text="Send email when new control drift is detected.",
+    )
+    notification_emails = models.TextField(
+        blank=True,
+        help_text="One email per line. Leave blank to use all Admins of this org.",
+    )
+
+    def get_notification_recipients(self):
+        """Return the list of email addresses to notify.
+
+        If notification_emails is set, use those. Otherwise, fall back to the
+        emails of every Admin of this organization.
+        """
+        if self.notification_emails.strip():
+            return [
+                line.strip()
+                for line in self.notification_emails.splitlines()
+                if line.strip()
+            ]
+        return list(
+            Membership.objects.filter(
+                organization=self, role=Membership.Role.ADMIN,
+            ).exclude(
+                user__email="",
+            ).values_list("user__email", flat=True).distinct()
+        )
+
     class Meta:
         ordering = ["name"]
 

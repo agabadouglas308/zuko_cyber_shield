@@ -1,0 +1,1 @@
+[{{ organization.name }}] New control drift detected on {{ drift_count }} endpoint{{ drift_count|pluralize }}

@@ -17,6 +17,7 @@ from django.utils import timezone
 from apps.orgs.models import Organization
 from apps.soc.services.alerts import sync_alerts
 from apps.soc.services.drift import sync_drift
+from apps.soc.services.notifications import notify_organization
 from apps.soc.services.sync import sync_agents
 
 logger = logging.getLogger(__name__)
@@ -46,6 +47,7 @@ class Command(BaseCommand):
             orgs = Organization.objects.all()
 
         total_agents = total_alerts = total_drifts = 0
+        total_notified_alerts = total_notified_drifts = 0
         failed_orgs = []
 
         for org in orgs:
@@ -68,6 +70,11 @@ class Command(BaseCommand):
                 else:
                     failed_orgs.append((org.slug, "drift", drift_run.error_message))
 
+                # After syncing, send notifications for anything new
+                notify_result = notify_organization(org)
+                total_notified_alerts += notify_result["alerts"]
+                total_notified_drifts += notify_result["drifts"]
+
             except Exception as exc:  # noqa: BLE001
                 # A single org's failure must not stop the loop
                 logger.exception("sync_all: %s failed", org.slug)
@@ -85,5 +92,6 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"sync_all done in {elapsed:.1f}s — "
             f"orgs={orgs.count()} agents={total_agents} "
-            f"alerts={total_alerts} drifts={total_drifts}"
+            f"alerts={total_alerts} drifts={total_drifts} "
+            f"notified_alerts={total_notified_alerts} notified_drifts={total_notified_drifts}"
         ))
