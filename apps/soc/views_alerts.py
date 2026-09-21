@@ -95,6 +95,7 @@ def alert_detail(request, pk):
         "alert": alert,
         "organization": alert.organization,
         "can_edit": can_edit(request.user, alert.organization),
+        "can_admin": can_admin(request.user, alert.organization),
     })
 
 
