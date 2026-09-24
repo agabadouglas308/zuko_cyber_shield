@@ -84,8 +84,8 @@ class WazuhClient:
     def get(self, path, **params):
         return self._request("GET", path, params=params)
 
-    def put(self, path, json=None):
-        return self._request("PUT", path, json=json)
+    def put(self, path, params=None, json=None):
+        return self._request("PUT", path, params=params, json=json)
 
     def post(self, path, json=None):
         return self._request("POST", path, json=json)

@@ -68,11 +68,22 @@ def execute_action(
 
     try:
         args = cfg["args"](target, action.parameters)
+
+        # Wazuh 4.14 requires agent targeting as a query parameter, not in the
+        # body. Without a target, the API accepts the call but routes nothing.
+        params = {}
+        if agent and agent.agent_id:
+            params["agents_list"] = agent.agent_id
+
         client = WazuhClient()
-        response = client.put("/active-response", json={
-            "command": cfg["command"],
-            "arguments": args,
-        })
+        response = client.put(
+            "/active-response",
+            params=params or None,
+            json={
+                "command": cfg["command"],
+                "arguments": args,
+            },
+        )
         action.status = ResponseAction.Status.SUCCESS
         action.wazuh_response = json.dumps(response)[:4000]
     except WazuhError as exc:
